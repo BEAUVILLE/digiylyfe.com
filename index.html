@@ -384,7 +384,9 @@
 
     .footer{margin:17px 0 0;text-align:center;color:rgba(255,250,240,.65);font-size:10.8px;line-height:1.5;font-weight:850}
     .footer a{color:#fff3cf;font-weight:1000}
-    .footer .footerSignature{margin:16px 0 0;color:#fff3cf;font-size:clamp(15px,3vw,19px);font-weight:850;line-height:1.5}
+    .footer .footerSignatureCard{box-sizing:border-box;width:100%;max-width:400px;min-height:176px;margin:24px auto 8px;padding:30px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;background:#112b20;border:1px solid #b89547;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.18);text-align:center}
+    .footer .footerSignatureBrand{color:#f6c453;font-size:clamp(23px,5vw,30px);font-weight:900;letter-spacing:.06em;line-height:1.25;overflow-wrap:anywhere}
+    .footer .footerSignature{margin:0;color:#fff3cf;font-size:clamp(18px,4vw,24px);font-weight:850;line-height:1.45;overflow-wrap:anywhere}
 
     html[dir="rtl"] .price{text-align:left}
     html[dir="rtl"] .sectionHead p{text-align:left}
@@ -2134,7 +2136,10 @@ html[lang="wo"] .ownerModulesLang[data-owner-lang="wo"],html[lang^="zh"] .ownerM
         <a lang="ar" href="/ar/" style="text-decoration:underline;text-underline-offset:3px">AR</a>
         <a lang="zh-CN" href="/zh-CN/" style="text-decoration:underline;text-underline-offset:3px">中文</a>
       </nav>
-      <p class="footerSignature" data-i18n="footerSignature">L’infini dans l’action.</p>
+      <div class="footerSignatureCard">
+        <strong class="footerSignatureBrand" dir="ltr">DIGIYLYFE ∞</strong>
+        <p class="footerSignature" data-i18n="footerSignature">L’infini dans l’action.</p>
+      </div>
     </footer>
   </main>
 
