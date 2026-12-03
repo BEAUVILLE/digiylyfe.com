@@ -1074,8 +1074,8 @@ html[lang^="fr"] .ownerModulesLang[data-owner-lang="fr"],html[lang^="en"] .owner
   #digiyClarity .digiyHeroUnity{font-size:clamp(17px,2.65vw,27px);margin-bottom:10px}
   #digiyClarity .digiyVitrineActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   #digiyClarity .digiyVitrineActions .digiyClarityCta{min-height:48px;padding:10px 12px;font-size:clamp(12px,1.4vw,15px)}
-#digiyClarity .digiyVitrineActions .digiyVitrineCardCta{grid-column:1/-1;flex-direction:column;gap:4px;background:#f6c453;color:#132b1e;border:2px solid #dba93b}
-#digiyClarity .digiyVitrineCardCta small{display:block;font-size:11px;font-weight:650;line-height:1.4;max-width:100%}
+.digiyVitrineCardCta{margin:0 0 10px;flex-direction:column;gap:4px;background:#f6c453;color:#132b1e;border:2px solid #dba93b;text-decoration:none;min-height:48px}
+.digiyVitrineCardCta small{display:block;font-size:11px;font-weight:650;line-height:1.4;max-width:100%}
   #digiyClarity .digiyVitrineRemember{margin:10px 0 0;font-size:13px;color:#ffe3a1;font-weight:900}
   #digiyClarity .digiyClarityNote{margin:9px 0 0;font-size:11px}
   /* La Voix des adhérents : bandeau compact, portes Public/Pro inchangées. */
@@ -1344,15 +1344,15 @@ html[lang="wo"] .ownerModulesLang[data-owner-lang="wo"],html[lang^="zh"] .ownerM
       <div class="digiyClarityGrid digiyVitrineActions">
         <a class="digiyClarityCta digiyClarityPrimary" href="/annuaire.html#recherche" data-i18n="litePublicCta">🔎 Je cherche un professionnel</a>
         <a class="digiyClarityCta digiyClaritySecondary" href="/annuaire.html#inscription" data-i18n="clarProCta">Je présente mon activité</a>
-        <a class="digiyClarityCta digiyVitrineCardCta" href="/tarifs-adherents-1.html#carte-digitale">
-          <span><span data-i18n="liteCardTitle">Carte DIGIY + QR</span> <span aria-hidden="true">→</span></span>
-          <small data-i18n="entryProPrice">Carte seule · Sénégal : 15 000 FCFA · France : 20 € · Maroc : 250 MAD · USA : 20 $ · paiement unique.</small>
-        </a>
       </div>
       <p class="mobileDaily" data-i18n="mobileDaily">France : moins de 1 € HT/jour · Sénégal : 400 FCFA/jour</p>
       <p class="digiyClarityNote" data-i18n="mobileDailyNote">Outils PRO : 29 € HT/mois en France, 12 000 FCFA/mois au Sénégal. Base 30 jours ; hors LOC et CARNET PRO au Sénégal, hors LOC en France ; frais de paiement éventuels non inclus.</p>
     </section>
 </div>
+<a class="digiyClarityCta digiyVitrineCardCta" href="/tarifs-adherents-1.html#carte-digitale">
+  <span><span data-i18n="liteCardTitle">Carte DIGIY + QR</span> <span aria-hidden="true">→</span></span>
+  <small data-i18n="entryProPrice">Carte seule · Sénégal : 15 000 FCFA · France : 20 € · Maroc : 250 MAD · USA : 20 $ · paiement unique.</small>
+</a>
 <section class="digiyFrontWorld" aria-label="Pays et territoires DIGIYLYFE" id="pays-directs">
   <p class="digiyFrontWorldKicker" data-direct-i18n="frontKicker">🌍 4 pays à découvrir · 10 langues</p>
   <nav class="digiyFrontWorldGrid" aria-label="Choisir un pays ou territoire">
