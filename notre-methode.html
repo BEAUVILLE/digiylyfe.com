@@ -566,8 +566,10 @@
     #manifeste{max-width:780px;margin-block:36px 56px;scroll-margin-top:110px}
     #manifeste .card{padding:clamp(18px,4vw,44px);overflow-wrap:anywhere}
     #manifeste-titre{margin:0;color:var(--gold2);font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.2}
-    #manifeste h3{margin-block:1.7em .55em}
-    #manifeste p{margin-block:.7em}
+    #manifeste-titre span{color:var(--text)}
+    #manifeste p{margin-block:1em;font-size:clamp(1.05rem,2.3vw,1.22rem)}
+    #manifeste p .btn{margin-block-start:.45em}
+    #manifeste-ecouter[hidden]{display:none}
     #manifeste .btn{white-space:normal;text-align:center;max-width:100%}
     @media(max-width:680px){#manifeste{scroll-margin-top:180px}}
   </style>
@@ -873,62 +875,20 @@
     </section>
     <article class="container" id="manifeste" lang="fr" dir="ltr" aria-labelledby="manifeste-titre">
       <div class="card">
-        <h2 id="manifeste-titre">DIGIYLYFE — De l'information à la connaissance</h2>
-        <h3>Le Web accumule. DIGIYLYFE clarifie.</h3>
-        <p>Internet contient une richesse immense de connaissances, de créations, de vidéos, de photographies et de publications.</p>
-        <p>Pourtant, cette abondance rend parfois difficile l'accès à une information pertinente, fiable et actualisée.</p>
-        <p>Des milliards de contenus s'accumulent. Les coordonnées changent. Les activités évoluent. Les publications disparaissent progressivement des fils d'actualité.</p>
-        <p>L'intelligence artificielle hérite aujourd'hui de cette immense matière informationnelle.</p>
-        <p>Mais comment produire une réponse fiable lorsque l'information à sa source ne correspond plus à la réalité ?</p>
-        <h3>Notre métier : donner de la valeur à l'information</h3>
-        <p>DIGIYLYFE propose une approche différente.</p>
-        <p><strong>Collecter. Vérifier. Structurer. Traduire. Relier. Actualiser.</strong></p>
-        <p>Nous accompagnons les professionnels dans la construction d'une identité numérique cohérente, accessible et évolutive.</p>
-        <ul>
-        <li>Vos vidéos.</li>
-        <li>Vos photos.</li>
-        <li>Vos posts.</li>
-        <li>Vos créations.</li>
-        <li>Vos prestations.</li>
-        <li>Vos coordonnées.</li>
-        <li>Votre savoir-faire.</li>
-        </ul>
-        <p>Nous valorisons ce que vous avez déjà construit.</p>
-        <p>Vous conservez la maîtrise de vos contenus, de votre hébergement, de vos clients et de votre indépendance.</p>
-        <h3>Une information vivante pour les humains et les intelligences artificielles</h3>
-        <p>Notre ambition est de contribuer à un Web plus lisible, où chaque professionnel dispose d'une adresse numérique de référence, structurée et accessible dans dix langues.</p>
-        <p>Une information n'a de valeur que si elle demeure pertinente.</p>
-        <p>La technologie évolue.<br>
-        Les métiers évoluent.<br>
-        Les femmes et les hommes évoluent.</p>
-        <p>L'information doit évoluer avec eux.</p>
-        <h3>Découvrez nos démonstrations</h3>
-        <p>Notre philosophie prend désormais une forme concrète.</p>
-        <p><strong>Carte DIGIY</strong> — Prolongez vos rencontres.</p>
-        <p><strong>Fiche PRO</strong> — Valorisez vos vidéos, vos photos, vos publications et vos réseaux sociaux.</p>
-        <p><strong>Site DIGIY</strong> — Donnez une adresse à votre univers professionnel.</p>
-        <p>Découvrez nos produits :</p>
-        <p><a class="btn btn-primary" href="https://digiylyfe.com/demonstrations/">https://digiylyfe.com/demonstrations/</a></p>
-        <h3>Une économie numérique respectueuse de votre indépendance</h3>
-        <p>Nous rémunérons notre travail de fabrication, de structuration et de valorisation numérique.</p>
-        <p>Nous ne prélevons aucune commission DIGIYLYFE sur vos ventes.</p>
-        <p>Votre métier.<br>
-        Vos contenus.<br>
-        Vos clients.<br>
-        Votre liberté.</p>
-        <p><strong>Posez votre empreinte dans un écosystème qui vous valorise.</strong></p>
-        <p>Le numérique comme instrument d'émancipation, et non comme instrument de dépendance.</p>
-        <h3>Notre engagement</h3>
-        <p>Le volume de l'information fait la puissance du Web.</p>
-        <p>La qualité de l'information fait sa valeur.</p>
-        <p>Son actualisation lui donne la vie.</p>
-        <p><strong>DIGIYLYFE.COM</strong></p>
-        <p>Une galerie ouverte au monde.</p>
-        <p><strong>Le Web accumule.</strong></p>
-        <p><strong>DIGIYLYFE clarifie.</strong></p>
-        <p><strong>L'intelligence relie.</strong></p>
-        <p><strong>L'humain décide.</strong></p>
-        <p>🦅♾️</p>
+        <div id="manifeste-texte">
+          <h2 id="manifeste-titre">LE WEB ACCUMULE.<br>
+            <span>DIGIYLYFE CLARIFIE.</span></h2>
+          <p>Vos vidéos. Vos photos.<br>Vos posts. Vos créations.</p>
+          <p>Nous organisons, structurons et valorisons votre présence numérique dans dix langues.</p>
+          <p>Votre métier. Vos contenus.<br>Vos clients. Votre liberté.</p>
+          <p><strong>0 % DE COMMISSION.</strong></p>
+          <p>Découvrez nos démonstrations :<br>
+            <a class="btn btn-primary" href="https://digiylyfe.com/demonstrations/">https://digiylyfe.com/demonstrations/</a></p>
+          <p>Le numérique comme instrument d'émancipation, et non comme instrument de dépendance.</p>
+          <p><strong>DIGIYLYFE.COM</strong><br>Une galerie ouverte au monde.</p>
+          <p>🦅♾️</p>
+        </div>
+        <button class="btn btn-outline" type="button" id="manifeste-ecouter" hidden>Écouter le manifeste</button>
       </div>
     </article>
   </main>
@@ -940,5 +900,28 @@
   </footer>
 <script src="./digiy-navigation-globale.js?v=20260722"></script>
 <script src="https://digiylyfe.com/digiy-contact-global.js?v=20260815"></script>
+<script>
+function digiyAudioPlay(text, lang="fr-FR") {
+  if (!('speechSynthesis' in window)) {
+    alert("Audio non supporté sur ce navigateur");
+    return;
+  }
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = lang;
+  utterance.rate = 1;
+  utterance.pitch = 1;
+
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utterance);
+}
+  const manifesteEcouter = document.getElementById('manifeste-ecouter');
+  if ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) {
+    manifesteEcouter.hidden = false;
+    manifesteEcouter.addEventListener('click', () => {
+      digiyAudioPlay(document.getElementById('manifeste-texte').innerText, 'fr-FR');
+    });
+  }
+</script>
 </body>
 </html>
