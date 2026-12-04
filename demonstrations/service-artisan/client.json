@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "slug": "atelier-papier-demonstration",
+    "sector": "artisan",
+    "lang_default": "fr",
+    "langs": [
+      "fr",
+      "wo",
+      "zh",
+      "en",
+      "es",
+      "pt",
+      "it",
+      "de",
+      "nl",
+      "ar"
+    ],
+    "url": ""
+  },
+  "identity": {
+    "name": "ATELIER PAPIER · DÉMONSTRATION",
+    "activity": {
+      "fr": "Artisan du papier",
+      "en": "Paper artisan",
+      "es": "Artesano del papel",
+      "pt": "Artesão de papel",
+      "it": "Artigiano della carta",
+      "de": "Papierhandwerker",
+      "nl": "Papierbewerker",
+      "ar": "حرفي الورق",
+      "wo": "Liggéeykat kayit",
+      "zh": "纸艺工匠"
+    },
+    "zone": "Thiès · SN",
+    "tagline": {
+      "fr": "Travail du papier",
+      "en": "Paper crafts",
+      "es": "Trabajo en papel",
+      "pt": "Artes em papel",
+      "it": "Lavorazione della carta",
+      "de": "Papierarbeiten",
+      "nl": "Papierbewerking",
+      "ar": "أعمال الورق",
+      "wo": "Liggéeyu kayit",
+      "zh": "纸艺制作"
+    },
+    "hero_image": "visuel-professionnel.png",
+    "hero_video": null
+  },
+  "contact": {},
+  "about": {
+    "text": {
+      "fr": "Atelier de restauration sur papier.",
+      "en": "A workshop for restoring paper goods.",
+      "es": "Taller de restauración en papel.",
+      "pt": "Oficina de restauração em papel.",
+      "it": "Laboratorio di restauro su carta.",
+      "de": "Werkstatt für Papierrestaurierung.",
+      "nl": "Atelier voor restauratie op papier.",
+      "ar": "ورشة لترميم المنتجات الورقية.",
+      "wo": "Atelier bu yeesal kayit.",
+      "zh": "制作和修复纸制品的工坊。"
+    }
+  },
+  "services": [
+    {
+      "title": {
+        "fr": "Reliure de livres",
+        "en": "Bookbinding",
+        "es": "Encuadernación",
+        "pt": "Encadernação",
+        "it": "Rilegatura",
+        "de": "Buchbinden",
+        "nl": "Boekbinden",
+        "ar": "تجليد الكتب",
+        "wo": "Tak téere",
+        "zh": "书籍装订"
+      }
+    },
+    {
+      "title": {
+        "fr": "Gravure sur papier",
+        "en": "Paper engraving",
+        "es": "Grabado en papel",
+        "pt": "Gravura em papel",
+        "it": "Incisione su carta",
+        "de": "Papiergravur",
+        "nl": "Papiergravure",
+        "ar": "النقش على الورق",
+        "wo": "Rëdd ci kayit",
+        "zh": "纸上雕刻"
+      }
+    },
+    {
+      "title": {
+        "fr": "Impression de carnets",
+        "en": "Notebook printing",
+        "es": "Impresión de cuadernos",
+        "pt": "Impressão de cadernos",
+        "it": "Stampa di quaderni",
+        "de": "Notizbuchdruck",
+        "nl": "Notitieboekdruk",
+        "ar": "طباعة الدفاتر",
+        "wo": "Móol kaye",
+        "zh": "笔记本印刷"
+      }
+    },
+    {
+      "title": {
+        "fr": "Restauration de documents",
+        "en": "Document restoration",
+        "es": "Restauración de documentos",
+        "pt": "Restauração de documentos",
+        "it": "Restauro di documenti",
+        "de": "Dokumentenrestaurierung",
+        "nl": "Documentrestauratie",
+        "ar": "ترميم الوثائق",
+        "wo": "Yeesal këyit",
+        "zh": "文档修复"
+      }
+    }
+  ],
+  "gallery": [],
+  "proofs": [],
+  "card": {
+    "image": "",
+    "qr": ""
+  },
+  "external_media": {
+    "drive_folder": ""
+  }
+}

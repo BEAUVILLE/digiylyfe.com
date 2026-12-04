@@ -94,6 +94,8 @@
     Object.keys(SERVICES_V2).forEach(function(l){Object.assign(TEXT[l],SERVICES_V2[l]);});
     Object.keys(TEXT).forEach(function(code){Object.assign(TEXT[code],(window.DIGIY_HOME_WORLD10_UI||{}).fixedDefaults||{},((window.DIGIY_HOME_WORLD10_UI||{}).helpers||{})[code]||{});});
     Object.keys(window.DIGIY_HOME_WORLD10||{}).forEach(function(code){TEXT[code]=window.DIGIY_HOME_WORLD10[code];});
+    var DEMO_ENTRY={"fr":"Découvrez nos démonstrations","wo":"Seetleen sunuy misaal","zh":"探索我们的演示","en":"Explore our demos","es":"Descubre nuestras demostraciones","pt":"Descubra as nossas demonstrações","it":"Scopri le nostre demo","de":"Entdecken Sie unsere Demos","nl":"Ontdek onze demo’s","ar":"اكتشفوا عروضنا التوضيحية"};
+    Object.keys(DEMO_ENTRY).forEach(function(code){if(TEXT[code])TEXT[code].demoEntry=DEMO_ENTRY[code];});
     // Signature institutionnelle · wolof proposé, à relire par un locuteur natif.
     var FOOTER_SIGNATURE_COPY={"fr":"L’infini dans l’action.","en":"Infinity in action.","es":"El infinito en acción.","pt":"O infinito em ação.","it":"L’infinito in azione.","de":"Unendlichkeit in Aktion.","nl":"Oneindigheid in actie.","ar":"اللانهاية في العمل."};
     Object.keys(FOOTER_SIGNATURE_COPY).forEach(function(code){if(TEXT[code])TEXT[code].footerSignature=FOOTER_SIGNATURE_COPY[code];});

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+
+
+<title>Site Service Artisan · Démonstration DIGIYLYFE</title>
+<meta name="description" content="Présence digitale directe — contact direct, paiement direct, 0 % de commission. Réalisé avec DIGIYLYFE." />
+<meta name="theme-color" content="#0D0F0E" />
+
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="DIGIYLYFE · Présence terrain" />
+<meta property="og:description" content="Contact direct · Paiement direct · 0 % de commission." />
+
+
+
+
+<link rel="stylesheet" href="styles.css" />
+
+
+<script id="client-data" type="application/json"></script>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://digiylyfe.com/demonstrations/service-artisan/">
+<meta name="description" content="Découvrez le Site Service Artisan avec vidéos, photos, publications et réseaux sociaux.">
+</head>
+
+<body><div role="status" style="background:#edc676;color:#21180e;padding:12px;text-align:center;font:800 15px system-ui">SITE SERVICE ARTISAN · DÉMONSTRATION</div>
+
+<header class="topbar" data-reveal>
+  <a class="brand" href="#top" aria-label="DIGIYLYFE">
+    <span class="brand__mark" aria-hidden="true">♾️</span>
+    <span class="brand__name">DIGIYLYFE</span>
+  </a>
+  <div class="lang" id="lang" role="group" aria-label="Choisir la langue"></div>
+</header>
+
+<main id="top">
+  
+  <section class="hero" id="identity" aria-label="Identité">
+    <div class="hero__media" id="hero-media"></div>
+    <div class="hero__scrim"></div>
+    <div class="hero__inner">
+      <p class="eyebrow" id="hero-eyebrow"></p>
+      <h1 class="hero__name" id="hero-name"></h1>
+      <p class="hero__tagline" id="hero-tagline"></p>
+    </div>
+  </section>
+
+  
+  <section class="quickcontact" id="quickcontact" aria-label="Contact immédiat"></section>
+
+  
+  <section class="block about" id="about" hidden>
+    <h2 class="block__title" data-ui="about"></h2>
+    <div class="about__text" id="about-text"></div>
+  </section>
+
+  
+  <section class="block services" id="services" hidden>
+    <h2 class="block__title" data-ui="services"></h2>
+    <div class="services__grid" id="services-grid"></div>
+  </section>
+
+  
+  <section class="block gallery" id="gallery" hidden>
+    <h2 class="block__title" data-ui="gallery"></h2>
+    <div class="gallery__grid" id="gallery-grid"></div>
+  </section>
+
+  
+  <section class="block proofs" id="proofs" hidden>
+    <h2 class="block__title" data-ui="proofs"></h2>
+    <div class="proofs__grid" id="proofs-grid"></div>
+  </section>
+
+  
+  <section class="block card" id="card" hidden>
+    <h2 class="block__title" data-ui="card"></h2>
+    <div class="card__inner" id="card-inner"></div>
+  </section>
+
+  
+  <!-- liens-contenus-debut --><style>#professionnel-liens.panel{margin-block:14px}#professionnel-liens .block__title{font-size:clamp(1.12rem,2.4vw,1.45rem);letter-spacing:normal;color:var(--ink)}#professionnel-liens .content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:519px){#professionnel-liens .content-grid{grid-template-columns:minmax(0,1fr)}}#professionnel-liens a{display:flex;align-items:center;justify-content:flex-start;gap:.65em;box-sizing:border-box;min-inline-size:44px;min-block-size:44px;text-align:start;text-decoration:none}#professionnel-liens [data-content-label]{flex:1;min-inline-size:0;overflow-wrap:anywhere}#professionnel-liens .content-external{flex:none;font-size:.85em;opacity:.75}#professionnel-liens:dir(rtl) .content-external{transform:scaleX(-1)}</style><section id="professionnel-liens" class="block" aria-labelledby="professionnel-liens-titre"><h2 id="professionnel-liens-titre" class="block__title">Découvrez mon univers</h2><p><small>Exemples publics sur la reliure · Library of Congress et Wikimedia Commons. Atelier fictif, sans affiliation avec ces organismes.</small></p><div class="content-grid"><a class="cbtn cbtn--map" data-content-category="videos" rel="noreferrer noopener" href="https://commons.wikimedia.org/wiki/File:Perfect_binding_vs_Saddle_Stitch.webm"><span aria-hidden="true">🎬</span><span data-content-label>Mes vidéos</span><span class="content-external" aria-hidden="true">↗</span></a><a class="cbtn cbtn--map" data-content-category="photos" rel="noreferrer noopener" href="https://commons.wikimedia.org/wiki/Category:Bookbinding"><span aria-hidden="true">📷</span><span data-content-label>Mes photos</span><span class="content-external" aria-hidden="true">↗</span></a><a class="cbtn cbtn--map" data-content-category="publications" rel="noreferrer noopener" href="https://blogs.loc.gov/preservation/"><span aria-hidden="true">📝</span><span data-content-label>Mes publications</span><span class="content-external" aria-hidden="true">↗</span></a><a class="cbtn cbtn--map" data-content-category="reseaux" rel="noreferrer noopener" href="https://www.flickr.com/people/library_of_congress/"><span aria-hidden="true">🌐</span><span data-content-label>Mes réseaux sociaux</span><span class="content-external" aria-hidden="true">↗</span></a></div></section><script>const isContentLink=(()=>{const root=document.getElementById("professionnel-liens");const labels={"fr":["Mes vidéos","Mes photos","Mes publications","Mes réseaux sociaux"],"wo":["Samay wideo","Samay nataal","Samay yégle","Samay reso sosiyo"],"zh":["我的视频","我的照片","我的帖子","我的社交账号"],"en":["My videos","My photos","My posts","My social profiles"],"es":["Mis vídeos","Mis fotos","Mis publicaciones","Mis redes sociales"],"pt":["Os meus vídeos","As minhas fotos","As minhas publicações","As minhas redes sociais"],"it":["I miei video","Le mie foto","I miei post","I miei profili social"],"de":["Meine Videos","Meine Fotos","Meine Beiträge","Meine sozialen Netzwerke"],"nl":["Mijn video’s","Mijn foto’s","Mijn berichten","Mijn sociale media"],"ar":["مقاطع الفيديو الخاصة بي","صوري","منشوراتي","حساباتي على شبكات التواصل"]}, titles={"fr":"Découvrez mon univers","wo":"Xamleen sama àddina","zh":"探索我的世界","en":"Explore my world","es":"Descubre mi mundo","pt":"Descubra o meu mundo","it":"Scopri il mio mondo","de":"Entdecken Sie meine Welt","nl":"Ontdek mijn wereld","ar":"اكتشفوا عالمي"}, categories=["videos","photos","publications","reseaux"];const links=new Map(Array.from(root.querySelectorAll("a"),a=>[a,a.getAttribute("href")]));function render(){const code=document.documentElement.lang.toLowerCase().replace(/^zh-cn$/,"zh");const row=labels[code]||labels.fr;root.querySelector("h2").textContent=titles[code]||titles.fr;for(const a of links.keys())a.querySelector("[data-content-label]").textContent=row[categories.indexOf(a.dataset.contentCategory)];}new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});render();return a=>links.has(a)&&a.getAttribute("href")===links.get(a);})();</script><!-- liens-contenus-fin --><section class="block finalcontact" id="finalcontact" aria-label="Contact">
+    <h2 class="block__title" data-ui="contact"></h2>
+    <div class="finalcontact__inner" id="finalcontact-inner"></div>
+  </section>
+
+  
+  <footer class="signature" id="signature">
+    <span class="signature__mark" aria-hidden="true">🦅♾️</span>
+    <p class="signature__line" data-ui="made_with"></p>
+    <p class="signature__doctrine" data-ui="doctrine"></p>
+  <a id="networkLink" class="network-link" href="https://digiylyfe.com/" dir="ltr">DIGIYLYFE.COM</a></footer>
+</main>
+
+
+<nav class="dock" id="dock" aria-label="Contact direct" hidden></nav>
+
+
+<div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog">
+  <button class="lightbox__close" id="lightbox-close" aria-label="Fermer">✕</button>
+  <img class="lightbox__img" id="lightbox-img" alt="" />
+</div>
+
+
+<div class="fallback" id="fallback" hidden></div>
+
+<script src="app.js" defer></script>
+<script>document.addEventListener("click",e=>{if(e.target.closest("#shareBtn,#sendBtn")){e.preventDefault();e.stopImmediatePropagation();return}const a=e.target.closest("a");if(typeof isContentLink==="function"&&isContentLink(a))return;if(a&&a.getAttribute("href")!=="#top"&&!(a?.id==="networkLink"&&a.getAttribute("href")==="https://digiylyfe.com/")){e.preventDefault();e.stopImmediatePropagation()}} ,true);</script></body>
+</html>
