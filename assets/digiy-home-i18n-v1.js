@@ -96,6 +96,8 @@
     Object.keys(window.DIGIY_HOME_WORLD10||{}).forEach(function(code){TEXT[code]=window.DIGIY_HOME_WORLD10[code];});
     var DEMO_ENTRY={"fr":"Découvrez nos démonstrations","wo":"Seetleen sunuy misaal","zh":"探索我们的演示","en":"Explore our demos","es":"Descubre nuestras demostraciones","pt":"Descubra as nossas demonstrações","it":"Scopri le nostre demo","de":"Entdecken Sie unsere Demos","nl":"Ontdek onze demo’s","ar":"اكتشفوا عروضنا التوضيحية"};
     Object.keys(DEMO_ENTRY).forEach(function(code){if(TEXT[code])TEXT[code].demoEntry=DEMO_ENTRY[code];});
+    var MANIFESTO_ENTRY={"fr":"Lire le manifeste","wo":"Jàng sunu kàddu (FR)","zh":"阅读宣言（法语）","en":"Read the manifesto (FR)","es":"Leer el manifiesto (FR)","pt":"Ler o manifesto (FR)","it":"Leggi il manifesto (FR)","de":"Das Manifest lesen (FR)","nl":"Lees het manifest (FR)","ar":"اقرأ البيان (بالفرنسية)"};
+    Object.keys(MANIFESTO_ENTRY).forEach(function(code){if(TEXT[code])TEXT[code].manifestoEntry=MANIFESTO_ENTRY[code];});
     // Signature institutionnelle · wolof proposé, à relire par un locuteur natif.
     var FOOTER_SIGNATURE_COPY={"fr":"L’infini dans l’action.","en":"Infinity in action.","es":"El infinito en acción.","pt":"O infinito em ação.","it":"L’infinito in azione.","de":"Unendlichkeit in Aktion.","nl":"Oneindigheid in actie.","ar":"اللانهاية في العمل."};
     Object.keys(FOOTER_SIGNATURE_COPY).forEach(function(code){if(TEXT[code])TEXT[code].footerSignature=FOOTER_SIGNATURE_COPY[code];});
