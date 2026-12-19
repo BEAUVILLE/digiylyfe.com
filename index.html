@@ -1307,7 +1307,46 @@ html[lang="wo"] .ownerModulesLang[data-owner-lang="wo"],html[lang^="zh"] .ownerM
 #digiyClarity .digiyHeroQr svg{display:block;width:111px;height:111px;background:#fff;border-radius:4px;flex:none}
 #digiyClarity .digiyHeroQr:focus-visible{outline:3px solid #ffe3a0;outline-offset:4px}
 @media(max-width:420px){#digiyClarity .digiyHeroQrRow{gap:8px}#digiyClarity .digiyHeroQr svg{width:93px;height:93px}#digiyClarity .digiyHeroQrCopy .mobileRailTitle{font-size:21px}}
-</style><style>.digiyMenuBack{display:block;width:100%;min-height:44px;margin:4px 0 8px;padding:8px 12px;border:1px solid #e6bd62;border-radius:12px;background:#f6c453;color:#08251a;font:inherit;font-weight:850;cursor:pointer}.digiyMenuBack:focus-visible{outline:3px solid #fff;outline-offset:2px}</style><style>#digiyClarity .digiyQuarterSignature{display:block;color:#ffe3a0;font-weight:850;line-height:1.2;margin-top:3px}</style></head>
+</style><style>.digiyMenuBack{display:block;width:100%;min-height:44px;margin:4px 0 8px;padding:8px 12px;border:1px solid #e6bd62;border-radius:12px;background:#f6c453;color:#08251a;font:inherit;font-weight:850;cursor:pointer}.digiyMenuBack:focus-visible{outline:3px solid #fff;outline-offset:2px}</style><style>#digiyClarity .digiyQuarterSignature{display:block;color:#ffe3a0;font-weight:850;line-height:1.2;margin-top:3px}</style>
+<style id="digiy-world10-navigation">
+.digiyTopActions {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+.digiyTopActions .digiyTarifsAccess,
+.digiyTopActions .digiyUniversalAccess {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:8px 12px;
+  border-radius:10px;
+  background:#f6c453;
+  color:#0a2b1e;
+  font-weight:800;
+  font-size:13px;
+  text-decoration:none;
+  text-align:center;
+}
+.digiyTopActions .digiyTarifsFull {
+  display:inline !important;
+}
+.digiyTopActions .digiyTarifsShort {
+  display:none !important;
+}
+@media(max-width:600px) {
+  .digiyTopActions {
+    width:100%;
+    justify-content:center;
+  }
+  .digiyTopActions .digiyUniversalAccess {
+    flex:1 1 100%;
+  }
+}
+</style>
+</head>
 <body>
   <main class="app" id="haut">
     <header class="topbar">
@@ -1316,6 +1355,11 @@ html[lang="wo"] .ownerModulesLang[data-owner-lang="wo"],html[lang^="zh"] .ownerM
       <nav class="digiyTopActions" aria-label="Accès rapides DIGIYLYFE">
         <a class="digiyTarifsAccess" href="/tarifs-adherents-1.html"><span class="digiyTarifsFull" data-i18n="liteTariffsNav">Tarifs adhérents</span><span class="digiyTarifsShort" data-i18n="liteTariffsShort">Tarifs</span></a>
         <a class="digiyMenuAccess" href="#digiyVitrineDetails" aria-label="Menu DIGIYLYFE">☰ <span>MENU</span></a>
+<a class="digiyUniversalAccess"
+   href="/menu-universel-v1.html"
+   aria-label="DIGIY WORLD10">
+   &#127760; MENU UNIVERSEL
+</a>
       </nav>
     </header>
 
