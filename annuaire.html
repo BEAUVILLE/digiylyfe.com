@@ -120,6 +120,34 @@ h1{font-size:clamp(35px,8vw,62px);line-height:1.04;letter-spacing:-.045em;margin
 [hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="/assets/digiy-language-access-v1.css?v=20261112">
+
+<style id="digiy-annuaire-world10">
+#digiyWorldNav {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;
+ margin:12px 0 18px;
+}
+#digiyWorldNav a {
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ min-height:48px;
+ padding:10px;
+ border-radius:12px;
+ background:#123a28;
+ color:#fff9ed;
+ font-weight:850;
+ text-decoration:none;
+ text-align:center;
+ overflow-wrap:anywhere;
+}
+#digiyWorldNav a:nth-child(3),
+#digiyWorldNav a:nth-child(4) {
+ background:#f6c453;
+ color:#123a28;
+}
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -142,6 +170,13 @@ h1{font-size:clamp(35px,8vw,62px);line-height:1.04;letter-spacing:-.045em;margin
 <a class="brand" href="/">DIGIY<span>LYFE</span></a>
 <a class="back" href="/">← Accueil</a>
 </header>
+
+<nav id="digiyWorldNav" aria-label="DIGIY WORLD10">
+<a href="/">Accueil</a>
+<a href="/open.html">DIGIY OPEN</a>
+<a href="/menu-universel-v1.html">Menu universel</a>
+<a href="/tarifs-adherents-1.html">Tarifs adhérents</a>
+</nav>
 <section class="hero">
 <div class="kicker">DIGIYLYFE · LE LIEN QUI RESTE</div>
 <h1>DIGIY AIDE VOS CLIENTS <span>À NE PAS VOUS OUBLIER.</span></h1>
@@ -471,6 +506,31 @@ loadDirectory().catch(function(){});
   var initialLang=new URLSearchParams(location.search).get('lang')||'fr';
   selectLanguage(initialLang);
   selector.addEventListener('change',function(){selectLanguage(selector.value)});
+})();
+</script>
+
+<script id="digiy-annuaire-world10-route">
+(function(){
+ const copy = {"fr": ["Accueil", "DIGIY OPEN", "Menu universel", "Tarifs adhérents"], "en": ["Home", "DIGIY OPEN", "Universal menu", "Member rates"], "wo": ["Dalal", "DIGIY OPEN", "Menu DIGIY", "Njëgi bokk"], "zh": ["首页", "DIGIY OPEN", "通用菜单", "会员价格"], "es": ["Inicio", "DIGIY OPEN", "Menú universal", "Tarifas de socios"], "pt": ["Início", "DIGIY OPEN", "Menu universal", "Tarifas de membros"], "it": ["Home", "DIGIY OPEN", "Menu universale", "Tariffe soci"], "de": ["Startseite", "DIGIY OPEN", "Universalmenü", "Mitgliedertarife"], "nl": ["Home", "DIGIY OPEN", "Universeel menu", "Ledentarieven"], "ar": ["الرئيسية", "DIGIY OPEN", "القائمة الشاملة", "أسعار الأعضاء"]};
+ let saved = '';
+ try {
+  saved = localStorage.getItem('digiy-lang')
+       || localStorage.getItem('digiy_lang') || '';
+ } catch(e) {}
+ let lang = (new URLSearchParams(location.search)
+   .get('lang') || saved || 'fr')
+   .toLowerCase().replace('zh-cn','zh');
+ if(!Object.prototype.hasOwnProperty.call(copy,lang))
+   lang = 'fr';
+ const nav = document.getElementById('digiyWorldNav');
+ nav.lang = lang === 'zh' ? 'zh-CN' : lang;
+ nav.dir = lang === 'ar' ? 'rtl' : 'ltr';
+ nav.querySelectorAll('a').forEach((a,i)=>{
+   a.textContent = copy[lang][i];
+   const u = new URL(a.href,location.href);
+   u.searchParams.set('lang',lang);
+   a.href = u.href;
+ });
 })();
 </script>
 </body></html>
