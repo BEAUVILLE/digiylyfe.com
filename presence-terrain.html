@@ -4,14 +4,30 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Présence Terrain DIGIYLYFE — Carte digitale, QR et contact direct</title>
 <meta name="description" content="Présence Terrain DIGIYLYFE : carte de visite digitale, QR, WhatsApp, contact direct et paiement direct. 0% commission DIGIYLYFE.">
-<meta name="theme-color" content="#06140f"><meta name="robots" content="index,follow"><meta name="digiy-build" content="presence-terrain-carte-8langues-20260815">
+<meta name="theme-color" content="#06140f"><meta name="robots" content="index,follow"><meta name="digiy-build" content="presence-terrain-carte-world10-v1">
 <link rel="canonical" href="https://digiylyfe.com/presence-terrain.html">
-<link rel="alternate" hreflang="fr" href="https://digiylyfe.com/presence-terrain.html?lang=fr"><link rel="alternate" hreflang="en" href="https://digiylyfe.com/presence-terrain.html?lang=en"><link rel="alternate" hreflang="es" href="https://digiylyfe.com/presence-terrain.html?lang=es"><link rel="alternate" hreflang="pt" href="https://digiylyfe.com/presence-terrain.html?lang=pt"><link rel="alternate" hreflang="it" href="https://digiylyfe.com/presence-terrain.html?lang=it"><link rel="alternate" hreflang="de" href="https://digiylyfe.com/presence-terrain.html?lang=de"><link rel="alternate" hreflang="nl" href="https://digiylyfe.com/presence-terrain.html?lang=nl"><link rel="alternate" hreflang="ar" href="https://digiylyfe.com/presence-terrain.html?lang=ar"><link rel="alternate" hreflang="x-default" href="https://digiylyfe.com/presence-terrain.html">
+<link rel="alternate" hreflang="fr" href="https://digiylyfe.com/presence-terrain.html?lang=fr"><link rel="alternate" hreflang="en" href="https://digiylyfe.com/presence-terrain.html?lang=en"><link rel="alternate" hreflang="es" href="https://digiylyfe.com/presence-terrain.html?lang=es"><link rel="alternate" hreflang="pt" href="https://digiylyfe.com/presence-terrain.html?lang=pt"><link rel="alternate" hreflang="it" href="https://digiylyfe.com/presence-terrain.html?lang=it"><link rel="alternate" hreflang="de" href="https://digiylyfe.com/presence-terrain.html?lang=de"><link rel="alternate" hreflang="nl" href="https://digiylyfe.com/presence-terrain.html?lang=nl"><link rel="alternate" hreflang="ar" href="https://digiylyfe.com/presence-terrain.html?lang=ar"><link rel="alternate" hreflang="wo" href="https://digiylyfe.com/presence-terrain.html?lang=wo">
+<link rel="alternate" hreflang="zh" href="https://digiylyfe.com/presence-terrain.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://digiylyfe.com/presence-terrain.html">
 <link rel="stylesheet" href="./assets/css/presence-terrain-v2.css?v=20260810">
-</head>
+<style>
+.app .lang,.app .langs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;direction:ltr;width:100%;overflow:visible}
+.app .lang button,.app .langs button{min-width:0;height:44px;padding:0 2px}
+.app{overflow-wrap:anywhere}
+@media(max-width:680px){.app .lang,.app .langs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style><style>
+#presenceWorld{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:15px}
+#presenceWorld a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:7px;border-radius:12px;border:1px solid #f6c45388;color:#fff1bd;background:#063124;font:800 13px system-ui;text-align:center;text-decoration:none}
+@media(max-width:680px){#presenceWorld{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:761px) and (max-width:1000px){body{padding-right:116px}}
+</style></head>
 <body><main class="app">
 <div class="top"><div class="brand"><img src="./icon-192.png" alt="DIGIYLYFE"><span>DIGIYLYFE</span></div><a class="home" id="home" href="./index.html"></a></div>
-<nav class="langs" aria-label="Languages"><button data-l="fr">FR</button><button data-l="en">EN</button><button data-l="es">ES</button><button data-l="pt">PT</button><button data-l="it">IT</button><button data-l="de">DE</button><button data-l="nl">NL</button><button data-l="ar">AR</button></nav>
+<nav class="langs" aria-label="Languages"><button data-l="fr">FR</button><button data-l="wo" lang="wo">WO</button><button data-l="zh" lang="zh-CN">中文</button><button data-l="en">EN</button><button data-l="es">ES</button><button data-l="pt">PT</button><button data-l="it">IT</button><button data-l="de">DE</button><button data-l="nl">NL</button><button data-l="ar">AR</button></nav>
+<nav id="presenceWorld" aria-label="DIGIYLYFE">
+<a href="/">Accueil</a><a href="/open.html">DIGIY OPEN</a>
+<a href="/menu-universel-v1.html">Menu universel</a><a href="/tarifs-adherents-1.html">Tarifs adhérents</a>
+</nav>
 <section class="hero"><span class="eyebrow" id="eyebrow"></span><h1 id="title"></h1><p id="hero"></p><a class="btn" id="cta1" href="./inscription.html?offre=presence-terrain"></a><p class="trust"><strong id="trustStrong"></strong> <span id="trust"></span></p></section>
 <section class="section"><span class="tag" id="problemTag"></span><h2 id="problemTitle"></h2><p class="lead" id="problemLead"></p><div class="items" id="problems"></div></section>
 <section class="section"><span class="tag" id="solutionTag"></span><h2 id="solutionTitle"></h2><p class="lead" id="solutionLead"></p><div class="items" id="solutions"></div></section>
@@ -19,7 +35,7 @@
 <section class="final"><h2 id="finalTitle"></h2><p class="lead" id="finalLead"></p><a class="btn" id="cta2" href="./inscription.html?offre=presence-terrain"></a></section>
 <footer id="footer"></footer>
 </main>
-<script src="./assets/i18n/presence-terrain-v2-data.js?v=20260815"></script>
-<script src="./assets/i18n/presence-terrain-v2-app.js?v=20260810"></script><script src="./digiy-navigation-globale.js?v=20260722"></script>
+<script src="./assets/i18n/presence-terrain-v2-data.js?v=world10-1"></script>
+<script src="./assets/i18n/presence-terrain-v2-app.js?v=world10-1"></script><script src="./digiy-navigation-globale.js?v=20260722"></script>
 <script src="https://digiylyfe.com/digiy-contact-global.js?v=20260815"></script>
 </body></html>
