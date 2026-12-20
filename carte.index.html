@@ -131,13 +131,6 @@ u.searchParams.set('lang',lang);
 if(q.has('country'))u.searchParams.set('country',q.get('country'));
 a.href=u.href;
 });
-document.querySelectorAll('a[href^="https://digiylyfe.com/"][target="_top"]').forEach(a=>{
-  const url=new URL(a.href);
-  if(url.pathname!=='/')return;
-  url.searchParams.set('lang',lang);
-  if(q.has('country'))url.searchParams.set('country',q.get('country'));
-  a.href=url.href;
-});
 }
 </script>
   <main class="wrap">
