@@ -18,13 +18,24 @@
 .sly-body a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:12px;margin-top:10px;border-radius:14px;background:var(--deep);color:#fff;text-decoration:none;text-align:center;overflow-wrap:anywhere}
 @media(max-width:650px){.sly-card{grid-template-columns:1fr}}
 </style>
+<style id="digiy-beauty-world10">
+#digiyBeautyWorldNav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#digiyBeautyWorldNav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px;border:1px solid #e1b45b;border-radius:12px;background:#fffaf7;color:#351e3a;text-decoration:none;font-size:12px;font-weight:850;text-align:center}
+#digiyBeautyWorldNav a:nth-child(3){background:#e1b45b}
+</style>
 </head>
 <body data-digiy-master-ui="beauty">
 <main class="wrap">
   <div class="top">
     <a class="back" data-back href="https://digiylyfe.com/territoire.html">← RETOUR AU TERRITOIRE</a>
-    <div class="langs"><button data-lang="fr">FR</button><button data-lang="en">EN</button><button data-lang="es">ES</button><button data-lang="pt">PT</button><button data-lang="de">DE</button><button data-lang="it">IT</button><button data-lang="nl">NL</button><button data-lang="ar">AR</button></div>
+    <div class="langs"><button data-lang="fr">FR</button><button data-lang="en">EN</button><button data-lang="es">ES</button><button data-lang="pt">PT</button><button data-lang="de">DE</button><button data-lang="it">IT</button><button data-lang="nl">NL</button><button data-lang="ar">AR</button><button data-lang="wo">WO</button><button data-lang="zh">中文</button></div>
   </div>
+<nav id="digiyBeautyWorldNav" aria-label="Navigation DIGIYLYFE">
+<a href="https://digiylyfe.com/">Accueil</a>
+<a href="https://digiylyfe.com/open.html">DIGIY OPEN</a>
+<a href="https://digiylyfe.com/menu-universel-v1.html">Menu universel</a>
+<a href="https://digiylyfe.com/tarifs-adherents-1.html">Tarifs adhérents</a>
+</nav>
   <section class="hero">
     <div class="eyebrow">DIGIYLYFE · MASTER</div>
     <h1 data-title>BEAUTÉ & BIEN-ÊTRE</h1>
@@ -55,7 +66,47 @@
   </section>
   <div class="doctrine">DIGIYLYFE publie la présence numérique du professionnel. Le professionnel garde son identité, ses prix, son paiement et sa relation client. 0 % commission DIGIYLYFE.</div>
 </main>
-<script src="/assets/digiy-beaute-bien-etre-master-v1.js?v=20261111-price12000"></script>
+<script id="digiy-beauty-world10-route">
+(function(){
+const labels={
+fr:["Accueil","DIGIY OPEN","Menu universel","Tarifs adhérents"],
+en:["Home","DIGIY OPEN","Universal menu","Member rates"],
+es:["Inicio","DIGIY OPEN","Menú universal","Tarifas de socios"],
+pt:["Início","DIGIY OPEN","Menu universal","Tarifas de membros"],
+de:["Startseite","DIGIY OPEN","Universalmenü","Mitgliedertarife"],
+it:["Home","DIGIY OPEN","Menu universale","Tariffe soci"],
+nl:["Home","DIGIY OPEN","Universeel menu","Ledentarieven"],
+ar:["الرئيسية","DIGIY OPEN","القائمة الشاملة","أسعار الأعضاء"],
+wo:["Dalal","DIGIY OPEN","Menu DIGIY","Njëgi bokk"],
+zh:["首页","DIGIY OPEN","通用菜单","会员价格"]
+};
+window.updateBeautyWorldNav=function(lang){
+ const nav=document.getElementById("digiyBeautyWorldNav");
+ if(!nav)return;
+ nav.lang=lang==="zh"?"zh-CN":lang;
+ nav.dir=lang==="ar"?"rtl":"ltr";
+ const q=new URLSearchParams(location.search);
+ const territory=q.get("territory")||"petite-cote";
+ const raw=String(q.get("country")||q.get("pays")||"").toLowerCase();
+ const country=raw==="fr"||raw==="france"?"fr":
+ raw==="us"||raw==="usa"?"us":
+ ["vallee-dordogne","bordeaux"].includes(territory)?"fr":"sn";
+ nav.querySelectorAll("a").forEach((a,i)=>{
+  a.textContent=(labels[lang]||labels.fr)[i];
+  const u=new URL(a.href);
+  u.searchParams.set("lang",
+   i===3&&(lang==="wo"||lang==="zh")?"fr":lang);
+  if(i===3){
+   u.searchParams.set("country",country);
+   u.searchParams.set("territory",territory);
+   if(q.get("local"))u.searchParams.set("local",q.get("local"));
+  }
+  a.href=u.toString();
+ });
+};
+})();
+</script>
+<script src="/assets/digiy-beaute-bien-etre-master-v1.js?v=20261220-world10"></script>
 <script>
 (function(){
   'use strict';
