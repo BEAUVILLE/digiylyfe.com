@@ -11,10 +11,21 @@
 <style>.fiche-network{margin-block-start:12px}</style><style>.network-link{display:inline-flex;align-items:center;min-inline-size:44px;min-block-size:44px;color:inherit;text-decoration:underline;text-underline-offset:.2em}</style><style>#call,#wa,#callBtn,#whatsappBtn,#share{display:none!important}</style><meta name="robots" content="index,follow">
 <link rel="canonical" href="https://digiylyfe.com/demonstrations/fiche.html">
 <meta name="description" content="Découvrez une Fiche PRO en dix langues et la section Découvrez mon univers.">
+<style>
+.heroCard > *{min-width:0}
+.heroCard h1{overflow-wrap:anywhere}
+@media(max-width:389px){.heroCard h1{font-size:8.25vw}}
+#ficheWorld{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+#ficheWorld a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px;border-radius:12px;background:#093d2b;color:#fff1bd;font:800 14px system-ui;text-decoration:none;overflow-wrap:anywhere}
+#ficheWorld a:focus-visible{outline:3px solid #b57300;outline-offset:2px}
+@media(max-width:720px){#ficheWorld{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{#ficheWorld{display:none}}
+</style>
 </head>
 <body><div class="demo-lot03" role="status">FICHE PRO · DÉMONSTRATION</div>
 <header class="top"><div class="wrap topin"><div class="brand">DIGIYLYFE · SERVICE / ARTISAN</div><div class="langs" id="langs"></div></div></header>
 <main class="wrap">
+<nav id="ficheWorld" aria-label="DIGIYLYFE"><a></a><a></a><a></a><a></a></nav>
 <section class="hero"><div class="heroCard"><div><div class="kicker" id="kicker"></div><h1 id="name"></h1><p class="lead" id="lead"></p><div class="actions"><a class="btn main" id="wa">💬 WhatsApp</a><a class="btn" id="call">📞 Appeler</a><button class="btn" id="share">📤 Partager</button><a class="btn site" id="site" target="_blank" rel="noopener">🌐 Voir le site</a></div></div><img class="photo" id="photo" alt="Photo professionnelle"></div></section>
 <section class="grid"><div><article class="panel"><h2>Services</h2><div class="services" id="services"></div></article><article class="panel" style="margin-top:14px"><h2>À propos</h2><p class="note" id="about"></p></article><article class="panel" id="secondaryPanel" style="margin-top:14px"><h2>En image</h2><img class="secondaryPhoto" id="secondaryPhoto" alt="Photo secondaire"></article></div><aside><article class="panel"><h2>Zone</h2><p id="zone" class="note"></p><p class="note"><strong>Contact direct · Paiement direct · 0 % commission DIGIYLYFE.</strong></p></article><article class="panel qr" style="margin-top:14px" id="qrPanel"><h2>QR</h2><img id="qr" alt="QR fiche"><p class="note" id="url"></p></article></aside></section>
 <!-- liens-contenus-debut --><style>#professionnel-liens.panel{margin-block:14px}#professionnel-liens .block__title{font-size:clamp(1.12rem,2.4vw,1.45rem);letter-spacing:normal;color:var(--ink)}#professionnel-liens .content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:519px){#professionnel-liens .content-grid{grid-template-columns:minmax(0,1fr)}}#professionnel-liens a{display:flex;align-items:center;justify-content:flex-start;gap:.65em;box-sizing:border-box;min-inline-size:44px;min-block-size:44px;text-align:start;text-decoration:none}#professionnel-liens [data-content-label]{flex:1;min-inline-size:0;overflow-wrap:anywhere}#professionnel-liens .content-external{flex:none;font-size:.85em;opacity:.75}#professionnel-liens:dir(rtl) .content-external{transform:scaleX(-1)}</style><section id="professionnel-liens" class="panel" aria-labelledby="professionnel-liens-titre"><h2 id="professionnel-liens-titre" class="">Découvrez mon univers</h2><p><small>Exemples publics sur la reliure · Library of Congress et Wikimedia Commons. Atelier fictif, sans affiliation avec ces organismes.</small></p><div class="content-grid"><a class="btn site" data-content-category="videos" rel="noreferrer noopener" href="https://commons.wikimedia.org/wiki/File:Perfect_binding_vs_Saddle_Stitch.webm"><span aria-hidden="true">🎬</span><span data-content-label>Mes vidéos</span><span class="content-external" aria-hidden="true">↗</span></a><a class="btn site" data-content-category="photos" rel="noreferrer noopener" href="https://commons.wikimedia.org/wiki/Category:Bookbinding"><span aria-hidden="true">📷</span><span data-content-label>Mes photos</span><span class="content-external" aria-hidden="true">↗</span></a><a class="btn site" data-content-category="publications" rel="noreferrer noopener" href="https://blogs.loc.gov/preservation/"><span aria-hidden="true">📝</span><span data-content-label>Mes publications</span><span class="content-external" aria-hidden="true">↗</span></a><a class="btn site" data-content-category="reseaux" rel="noreferrer noopener" href="https://www.flickr.com/people/library_of_congress/"><span aria-hidden="true">🌐</span><span data-content-label>Mes réseaux sociaux</span><span class="content-external" aria-hidden="true">↗</span></a></div></section><script>const isContentLink=(()=>{const root=document.getElementById("professionnel-liens");const labels={"fr":["Mes vidéos","Mes photos","Mes publications","Mes réseaux sociaux"],"wo":["Samay wideo","Samay nataal","Samay yégle","Samay reso sosiyo"],"zh":["我的视频","我的照片","我的帖子","我的社交账号"],"en":["My videos","My photos","My posts","My social profiles"],"es":["Mis vídeos","Mis fotos","Mis publicaciones","Mis redes sociales"],"pt":["Os meus vídeos","As minhas fotos","As minhas publicações","As minhas redes sociais"],"it":["I miei video","Le mie foto","I miei post","I miei profili social"],"de":["Meine Videos","Meine Fotos","Meine Beiträge","Meine sozialen Netzwerke"],"nl":["Mijn video’s","Mijn foto’s","Mijn berichten","Mijn sociale media"],"ar":["مقاطع الفيديو الخاصة بي","صوري","منشوراتي","حساباتي على شبكات التواصل"]}, titles={"fr":"Découvrez mon univers","wo":"Xamleen sama àddina","zh":"探索我的世界","en":"Explore my world","es":"Descubre mi mundo","pt":"Descubra o meu mundo","it":"Scopri il mio mondo","de":"Entdecken Sie meine Welt","nl":"Ontdek mijn wereld","ar":"اكتشفوا عالمي"}, categories=["videos","photos","publications","reseaux"];const links=new Map(Array.from(root.querySelectorAll("a"),a=>[a,a.getAttribute("href")]));function render(){const code=document.documentElement.lang.toLowerCase().replace(/^zh-cn$/,"zh");const row=labels[code]||labels.fr;root.querySelector("h2").textContent=titles[code]||titles.fr;for(const a of links.keys())a.querySelector("[data-content-label]").textContent=row[categories.indexOf(a.dataset.contentCategory)];}new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});render();return a=>links.has(a)&&a.getAttribute("href")===links.get(a);})();</script><!-- liens-contenus-fin --></main><footer class="foot"><div class="fiche-network"><a id="networkLink" class="network-link" href="https://digiylyfe.com/" dir="ltr">DIGIYLYFE.COM</a></div></footer>
@@ -180,13 +191,62 @@ const FICHE={
 const $=s=>document.querySelector(s),ALL_LANGS=FICHE.languages||['fr'],LANG_LABELS={wo:'WO',zh:'中文'},LANGS=ALL_LANGS.filter(l=>{const d=FICHE.i18n?.[l];return !!(d&&d.job&&d.zone&&d.lead&&d.about&&Array.isArray(d.services)&&d.services.length===4&&d.services.every(Boolean))});let lang=new URLSearchParams(location.search).get('lang')?.toLowerCase().replace(/^zh-cn$/,'zh')||'fr';if(!LANGS.includes(lang))lang=LANGS.includes('fr')?'fr':(LANGS[0]||'fr');document.documentElement.style.setProperty('--a',FICHE.ficheColor||'#126b43');document.documentElement.style.setProperty('--b',FICHE.ficheColor2||'#e4b84b');
 function data(){return FICHE.i18n?.[lang]||{}}function cleanPhone(x){return String(x||'').replace(/\D/g,'')}
 function fallback(){return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650"><rect width="100%" height="100%" fill="${FICHE.ficheColor||'#126b43'}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="48" font-family="Arial">PHOTO</text></svg>`)}
-function render(){const d=data();document.documentElement.lang=lang==='zh'?'zh-CN':lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#name').textContent=FICHE.name||'';$('#kicker').textContent=[d.job,d.zone].filter(Boolean).join(' · ');$('#lead').textContent=d.lead||'';$('#about').textContent=d.about||'';$('#zone').textContent=d.zone||'';$('#services').innerHTML=(d.services||[]).map(x=>`<div class="service">${String(x)}</div>`).join('');$('#photo').src=FICHE.photoUrl||fallback();if(FICHE.secondaryPhotoUrl){$('#secondaryPhoto').src=FICHE.secondaryPhotoUrl}else{$('#secondaryPanel').style.display='none'}$('#wa').href='https://wa.me/'+cleanPhone(FICHE.whatsapp);$('#call').href='tel:'+FICHE.phone;$('#url').textContent=FICHE.finalUrl||'';if(FICHE.siteUrl){$('#site').href=FICHE.siteUrl}else{$('#site').style.display='none'}if(FICHE.qrUrl){$('#qr').src=FICHE.qrUrl}else{$('#qrPanel').style.display='none'}document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('active',b.dataset.l===lang));}
-$('#langs').innerHTML=LANGS.map(l=>`<button data-l="${l}">${LANG_LABELS[l]||l.toUpperCase()}</button>`).join('');document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;history.replaceState(null,'','?lang='+lang);render()});$('#share').onclick=async()=>{const u=FICHE.finalUrl||location.href;try{if(navigator.share)await navigator.share({title:FICHE.name,url:u});else await navigator.clipboard.writeText(u)}catch{}};render();
+const worldLabels={
+fr:['Accueil','DIGIY OPEN','Menu universel','Tarifs adhérents'],
+en:['Home','DIGIY OPEN','Universal menu','Membership prices'],
+es:['Inicio','DIGIY OPEN','Menú universal','Tarifas de socios'],
+pt:['Início','DIGIY OPEN','Menu universal','Preços de adesão'],
+it:['Home','DIGIY OPEN','Menu universale','Tariffe soci'],
+de:['Startseite','DIGIY OPEN','Universalmenü','Mitgliedspreise'],
+nl:['Home','DIGIY OPEN','Universeel menu','Lidmaatschapsprijzen'],
+wo:['Dalal ak jamm','DIGIY OPEN','Menu DIGIY','Njëg yi'],
+zh:['首页','DIGIY OPEN','通用菜单','会员价格'],
+ar:['الرئيسية','DIGIY OPEN','القائمة الشاملة','أسعار العضوية']
+};
+const interfaceText={
+ fr:['FICHE PRO · DÉMONSTRATION','SERVICE / ARTISAN','Appeler','Partager','Services','À propos','Zone','Contact direct · Paiement direct · 0 % commission DIGIYLYFE.','Contact ou partage inactif','Photo professionnelle'],
+ wo:['FISU PRO · MISAAL','SARWIS / ARTISAAN','Woote','Séddoo','Sarwiis yi','Ci mbirum liggéey bi','Gox','Jokkoo jub · Fàyyi jub · 0 % komisoŋ DIGIYLYFE.','Jokkoo ak séddoo yi doxuñu','Nataalu liggéey bi'],
+ zh:['专业资料 · 演示','服务 / 手工艺人','拨打电话','分享','服务','关于','服务区域','直接联系 · 直接付款 · DIGIYLYFE 零佣金。','联系和分享功能已停用','工作照片'],
+ en:['PRO PROFILE · DEMO','SERVICES / ARTISAN','Call','Share','Services','About','Area','Direct contact · Direct payment · 0% DIGIYLYFE commission.','Contact and sharing disabled','Professional photo'],
+ es:['FICHA PRO · DEMOSTRACIÓN','SERVICIOS / ARTESANO','Llamar','Compartir','Servicios','Acerca de','Zona','Contacto directo · Pago directo · 0 % de comisión DIGIYLYFE.','Contacto y uso compartido desactivados','Foto profesional'],
+ pt:['PERFIL PRO · DEMONSTRAÇÃO','SERVIÇOS / ARTESÃO','Ligar','Partilhar','Serviços','Sobre','Zona','Contacto direto · Pagamento direto · 0 % de comissão DIGIYLYFE.','Contacto e partilha desativados','Foto profissional'],
+ it:['SCHEDA PRO · DEMO','SERVIZI / ARTIGIANO','Chiama','Condividi','Servizi','Informazioni','Zona','Contatto diretto · Pagamento diretto · 0% di commissioni DIGIYLYFE.','Contatti e condivisione disattivati','Foto professionale'],
+ de:['PRO-PROFIL · DEMO','DIENSTLEISTUNG / HANDWERK','Anrufen','Teilen','Leistungen','Über uns','Gebiet','Direkter Kontakt · Direkte Zahlung · 0 % DIGIYLYFE-Provision.','Kontakt und Teilen deaktiviert','Foto der Arbeit'],
+ nl:['PROFIEL · DEMO','DIENSTEN / AMBACHT','Bellen','Delen','Diensten','Over ons','Regio','Direct contact · Direct betalen · 0% DIGIYLYFE-commissie.','Contact en delen uitgeschakeld','Bedrijfsfoto'],
+ ar:['الملف المهني · عرض توضيحي','خدمات / حرفي','اتصل','مشاركة','الخدمات','نبذة','المنطقة','تواصل مباشر · دفع مباشر · عمولة DIGIYLYFE ‏0٪.','التواصل والمشاركة غير متاحين','صورة مهنية']
+};
+const worldLinks=new Map();
+const worldPaths=['/','/open.html','/menu-universel-v1.html','/tarifs-adherents-1.html'];
+function renderWorld(){
+  const t=interfaceText[lang]||interfaceText.fr;
+  const page=new URL(location.href);
+  document.querySelectorAll('#ficheWorld a').forEach((a,i)=>{
+    const u=new URL(worldPaths[i],'https://digiylyfe.com');
+    u.searchParams.set('lang',lang);
+    for(const key of ['country','territory']){
+      if(page.searchParams.has(key))u.searchParams.set(key,page.searchParams.get(key));
+    }
+    a.textContent=(worldLabels[lang]||worldLabels.fr)[i];
+    a.href=u.href;
+    worldLinks.set(a,u.href);
+  });
+  $('.demo-lot03').textContent=t[0];
+  $('.brand').textContent='DIGIYLYFE · '+t[1];
+  $('#call').textContent='📞 '+t[2];
+  $('#share').textContent='📤 '+t[3];
+  ['services','about','zone'].forEach((id,i)=>$('#'+id).closest('article').querySelector('h2').textContent=t[i+4]);
+  $('aside .note strong').textContent=t[7];
+  document.querySelectorAll('#call,#wa,#share').forEach(el=>el.title=t[8]);
+  $('#photo').alt=t[9];
+  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
+}
+function render(){renderWorld();const d=data();document.documentElement.lang=lang==='zh'?'zh-CN':lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#name').textContent=FICHE.name||'';$('#kicker').textContent=[d.job,d.zone].filter(Boolean).join(' · ');$('#lead').textContent=d.lead||'';$('#about').textContent=d.about||'';$('#zone').textContent=d.zone||'';$('#services').innerHTML=(d.services||[]).map(x=>`<div class="service">${String(x)}</div>`).join('');$('#photo').src=FICHE.photoUrl||fallback();if(FICHE.secondaryPhotoUrl){$('#secondaryPhoto').src=FICHE.secondaryPhotoUrl}else{$('#secondaryPanel').style.display='none'}$('#url').textContent=FICHE.finalUrl||'';if(FICHE.siteUrl){$('#site').href=FICHE.siteUrl}else{$('#site').style.display='none'}if(FICHE.qrUrl){$('#qr').src=FICHE.qrUrl}else{$('#qrPanel').style.display='none'}document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('active',b.dataset.l===lang));}
+$('#langs').innerHTML=LANGS.map(l=>`<button data-l="${l}">${LANG_LABELS[l]||l.toUpperCase()}</button>`).join('');document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(history.state,'',u);render()});$('#share').onclick=async()=>{const u=FICHE.finalUrl||location.href;try{if(navigator.share)await navigator.share({title:FICHE.name,url:u});else await navigator.clipboard.writeText(u)}catch{}};render();
 </script>
 <script>for(const item of document.querySelectorAll('a,button')){
       if(/^(?:wa|call|share|whatsapp|whatsappBtn|callBtn)$/i.test(item.id)){
         item.removeAttribute('href');item.setAttribute('aria-disabled','true');
         if(item.tagName==='BUTTON')item.disabled=true;
-        item.style.opacity='.55';item.title='Contact ou partage inactif';
+        item.style.opacity='.55';item.title=interfaceText[lang][8];
       }
-    }</script><script>document.addEventListener("click",e=>{const a=e.target.closest("a");if(a?.id==="networkLink"&&a.getAttribute("href")==="https://digiylyfe.com/")return;if(typeof isContentLink==="function"&&isContentLink(a))return;if(a||e.target.closest("#share"))e.preventDefault(),e.stopImmediatePropagation()},true)</script></body></html>
+    }</script><script>document.addEventListener("click",e=>{const a=e.target.closest("a");if(worldLinks.has(a)&&a.getAttribute("href")===worldLinks.get(a))return;if(a?.id==="networkLink"&&a.getAttribute("href")==="https://digiylyfe.com/")return;if(typeof isContentLink==="function"&&isContentLink(a))return;if(a||e.target.closest("#share"))e.preventDefault(),e.stopImmediatePropagation()},true)</script></body></html>
