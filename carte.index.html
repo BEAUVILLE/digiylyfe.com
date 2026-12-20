@@ -94,6 +94,45 @@
   </style>
 </head>
 <body>
+<nav id="digiyCardWorldNav" aria-label="DIGIY"
+style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;background:#061a12">
+<a href="/" style="color:#fff1bd" target="_top">Accueil</a>
+<a href="/open.html" style="color:#fff1bd" target="_top">DIGIY OPEN</a>
+<a href="/menu-universel-v1.html" style="color:#fff1bd" target="_top">Menu universel</a>
+<a href="/tarifs-adherents-1.html" style="color:#fff1bd" target="_top">Tarifs adhérents</a>
+</nav>
+<style>
+#digiyCardWorldNav a{
+display:flex;align-items:center;justify-content:center;
+min-height:44px;padding:8px;text-align:center;
+border:1px solid #f6c45388;border-radius:12px;
+overflow-wrap:anywhere;font-size:12px;font-weight:900;text-decoration:none;
+}
+</style>
+<script>
+function updateCardWorldNav(lang){
+const labels={
+fr:['Accueil','DIGIY OPEN','Menu universel','Tarifs adhérents'],
+en:['Home','DIGIY OPEN','Universal menu','Membership prices'],
+es:['Inicio','DIGIY OPEN','Menú universal','Tarifas de socios'],
+pt:['Início','DIGIY OPEN','Menu universal','Preços de adesão'],
+it:['Home','DIGIY OPEN','Menu universale','Tariffe soci'],
+de:['Startseite','DIGIY OPEN','Universalmenü','Mitgliedspreise'],
+nl:['Home','DIGIY OPEN','Universeel menu','Lidmaatschapsprijzen'],
+wo:['Dalal ak jamm','DIGIY OPEN','Menu DIGIY','Njëg yi'],
+zh:['首页','DIGIY OPEN','通用菜单','会员价格'],
+ar:['الرئيسية','DIGIY OPEN','القائمة الشاملة','أسعار العضوية']
+};
+const q=new URLSearchParams(location.search);
+document.querySelectorAll('#digiyCardWorldNav a').forEach((a,i)=>{
+a.textContent=(labels[lang]||labels.fr)[i];
+const u=new URL(a.getAttribute('href'),location.origin);
+u.searchParams.set('lang',lang);
+if(q.has('country'))u.searchParams.set('country',q.get('country'));
+a.href=u.href;
+});
+}
+</script>
   <main class="wrap">
     <div class="top">
       <a class="home" href="https://digiylyfe.com/" target="_top">← <span data-i18n="back">DIGIYLYFE.COM</span></a>
@@ -173,10 +212,11 @@
     };
 
     function setLang(lang){
-      if(!TEXT[lang])lang='fr';
+      if(!Object.prototype.hasOwnProperty.call(TEXT,lang))lang='fr';
       var t=TEXT[lang];
       document.documentElement.lang=lang;
       document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+      updateCardWorldNav(lang);
       document.querySelectorAll('[data-i18n]').forEach(function(el){
         var k=el.getAttribute('data-i18n');
         if(Object.prototype.hasOwnProperty.call(t,k))el.textContent=t[k];
@@ -195,8 +235,10 @@
     try{
       var p=new URLSearchParams(location.search);
       var q=(p.get('lang')||'').toLowerCase();
-      var saved=(localStorage.getItem('digiy-card-lang')||'').toLowerCase();
-      if(TEXT[q])initial=q; else if(TEXT[saved])initial=saved;
+      var saved='';
+      try{saved=(localStorage.getItem('digiy-card-lang')||'').toLowerCase();}catch(e){}
+      if(Object.prototype.hasOwnProperty.call(TEXT,q))initial=q;
+      else if(Object.prototype.hasOwnProperty.call(TEXT,saved))initial=saved;
     }catch(e){}
     setLang(initial);
 

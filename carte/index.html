@@ -21,6 +21,8 @@ iframe{width:100%;flex:1;min-height:0;border:0;display:block;background:#03120d}
 #phoneText{color:#fff1bd}
 #copyPhone{border:1px solid rgba(246,196,83,.55);background:rgba(246,196,83,.14);color:#fff;border-radius:999px;padding:8px 12px;font:inherit;cursor:pointer}
 #copyPhone.done{background:#25D366;color:#04120d}
+body > [data-digiy-contact-global]{box-sizing:border-box;overflow-wrap:anywhere;margin:6px auto!important}
+.cardReturn{box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -28,24 +30,64 @@ iframe{width:100%;flex:1;min-height:0;border:0;display:block;background:#03120d}
 <iframe id="cardFrame" src="/carte.index.html" title="Carte de visite interactive DIGIYLYFE"></iframe>
 <div class="phoneHelp">
   <span>📞 Si l’appel ne s’ouvre pas :</span>
-  <span id="phoneText">numéro disponible sur la carte</span>
-  <button type="button" id="copyPhone">📋 Copier le numéro</button>
+  <span dir="ltr" id="phoneText">numéro disponible sur la carte</span>
+  <button type="button" aria-live="polite" id="copyPhone">📋 Copier le numéro</button>
 </div>
 <script>
 (function(){
   var frame=document.getElementById('cardFrame');
   var phoneText=document.getElementById('phoneText');
   var copyBtn=document.getElementById('copyPhone');
-  var phone='';
+  var phone='', timer;
+  var help={
+    fr:['Retour au site','Si l’appel ne s’ouvre pas','Copier le numéro','Numéro copié'],
+    wo:['Dellu ci dalu','Bu woote bi doxul','Duppi nimero bi','Duppi nañu nimero bi'],
+    zh:['返回网站','如果无法拨打电话','复制号码','号码已复制'],
+    en:['Back to','If the call won’t start','Copy number','Number copied'],
+    es:['Volver a','Si no se inicia la llamada','Copiar número','Número copiado'],
+    pt:['Voltar a','Se a chamada não iniciar','Copiar número','Número copiado'],
+    it:['Torna a','Se la chiamata non parte','Copia numero','Numero copiato'],
+    de:['Zurück zu','Falls der Anruf nicht startet','Nummer kopieren','Nummer kopiert'],
+    nl:['Terug naar','Als bellen niet lukt','Nummer kopiëren','Nummer gekopieerd'],
+    ar:['العودة إلى','إذا تعذّر الاتصال','نسخ الرقم','تم نسخ الرقم']
+  };
+  var labels=help.fr, back=document.querySelector('.cardReturn');
+  var query=new URLSearchParams(location.search);
+  function syncLanguage(){
+    var root=frame.contentDocument.documentElement;
+    var lang=root.lang;
+    if(!Object.prototype.hasOwnProperty.call(help,lang))return;
+    labels=help[lang];
+    document.documentElement.lang=lang;
+    document.documentElement.dir=root.dir;
+    frame.title=frame.contentDocument.querySelector('[data-i18n="eyebrow"]').textContent;
+    document.title='DIGIYLYFE — '+frame.title;
+    back.textContent=(lang==='ar'?'→ ':'← ')+labels[0]+' DIGIYLYFE';
+    document.querySelector('.phoneHelp span').textContent='📞 '+labels[1];
+    copyBtn.textContent=copyBtn.classList.contains('done')?'✅ '+labels[3]:'📋 '+labels[2];
+    if(query.get('lang')!==lang){
+      query.set('lang',lang);
+      history.replaceState(history.state,'',location.pathname+'?'+query+location.hash);
+    }
+  }
   frame.addEventListener('load',function(){
     try{
+      if(frame.contentWindow.location.href!==frame.src)return;
       var link=frame.contentDocument.querySelector('a[href^="tel:"]');
       if(link){
         phone=(link.getAttribute('href')||'').replace(/^tel:/,'');
         phoneText.textContent=phone;
       }
+      if(!frame.contentDocument.querySelector('#digiyCardWorldNav'))return;
+      syncLanguage();
+      new MutationObserver(syncLanguage).observe(frame.contentDocument.documentElement,{attributes:true,attributeFilter:['lang']});
     }catch(e){}
   });
+  var card=new URL(frame.src);
+  ['lang','country'].forEach(function(key){
+    if(query.has(key))card.searchParams.set(key,query.get(key));
+  });
+  if(frame.src!==card.href)frame.src=card.href;
   copyBtn.addEventListener('click',async function(){
     if(!phone)return;
     try{
@@ -53,11 +95,12 @@ iframe{width:100%;flex:1;min-height:0;border:0;display:block;background:#03120d}
         await navigator.clipboard.writeText(phone);
       }else{
         var ta=document.createElement('textarea');
-        ta.value=phone;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+        ta.value=phone;document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');ta.remove();if(!ok)return;
       }
-      copyBtn.textContent='✅ Numéro copié';
+      copyBtn.textContent='✅ '+labels[3];
       copyBtn.classList.add('done');
-      setTimeout(function(){copyBtn.textContent='📋 Copier le numéro';copyBtn.classList.remove('done');},1600);
+      clearTimeout(timer);
+      timer=setTimeout(function(){copyBtn.textContent='📋 '+labels[2];copyBtn.classList.remove('done');},1600);
     }catch(e){phoneText.textContent=phone;}
   });
 })();
