@@ -1336,14 +1336,29 @@ html[lang="wo"] .ownerModulesLang[data-owner-lang="wo"],html[lang^="zh"] .ownerM
 .digiyTopActions .digiyTarifsShort {
   display:none !important;
 }
-@media(max-width:600px) {
-  .digiyTopActions {
-    width:100%;
-    justify-content:center;
+/* WORLD10 : identité puis accès sur deux rangées. */
+@media (max-width: 900px) {
+  .topbar {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 8px;
   }
-  .digiyTopActions .digiyUniversalAccess {
-    flex:1 1 100%;
+  .topbar .brand small { display: block; overflow-wrap: anywhere; }
+  .topbar .digiyTopActions {
+    grid-column: 1 / -1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 6px;
+    align-items: stretch;
   }
+  .topbar .digiyTopActions > a {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding-inline: 8px;
+    text-align: center;
+  }
+  .digiyTopActions .digiyUniversalAccess { grid-column: 1 / -1; }
 }
 </style>
 </head>
