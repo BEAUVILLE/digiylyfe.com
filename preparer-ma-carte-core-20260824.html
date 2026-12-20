@@ -9,10 +9,20 @@
 <style>
 :root{--g:#f6c453;--m:#2dd4bf;--t:#fffaf0;--s:#c5d3cc;--l:#ffffff24;--bg:#06140f}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#123b2b 0,#06140f 46%,#030806 100%);color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.w{width:min(780px,calc(100% - 24px));margin:auto;padding:16px 0 42px}.langs,.choices{display:flex;gap:7px;flex-wrap:wrap}.langs{padding:4px 0 12px}.langs button,.choice{border:1px solid var(--l);border-radius:999px;padding:8px 11px;background:#ffffff08;color:#fff;font-weight:900;cursor:pointer}.active{background:linear-gradient(135deg,var(--g),var(--m))!important;color:#06140f!important}.hero,.box{border:1px solid var(--l);border-radius:24px;background:#ffffff08;box-shadow:0 18px 44px #0004}.hero{padding:22px;margin-bottom:14px}.hero h1{font-size:clamp(32px,8vw,52px);line-height:1;margin:10px 0}.hero p,.note{color:var(--s);font-weight:750;line-height:1.5}.plan,.extra,.proof,.status,.geo{margin-top:13px;padding:13px;border:1px solid var(--l);border-radius:16px;background:#ffffff07}.plan{border-color:#2dd4bf66;color:#d5fff8;font-weight:1000}.box{padding:17px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.full{grid-column:1/-1}label{display:grid;gap:6px;color:#ffe9a8;font-size:12px;font-weight:1000}input,textarea,select{width:100%;min-height:47px;border:1px solid var(--l);border-radius:13px;background:#06140f;color:#fff;padding:11px;font:inherit}textarea{min-height:95px;resize:vertical}select:disabled,input:disabled,textarea:disabled{opacity:.58}.geo{border-color:#38bdf866;background:linear-gradient(145deg,#0ea5e90d,#22c55e0d)}.geo h2,.services h2{margin:0 0 9px;font-size:20px}.countryMeta{margin-top:10px;padding:11px;border-radius:14px;background:#ffffff08;color:#dff7ff;font-size:12px;line-height:1.55;font-weight:850}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}.check{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid var(--l);border-radius:12px;background:#ffffff06;color:#fff}.check input{width:20px;min-height:20px;margin:0}.services{display:grid;gap:9px;margin-top:12px}.extra{border-color:#2dd4bf66;background:#2dd4bf0d}.extra strong,.proof strong{display:block;margin-bottom:8px}.choices{margin-top:10px}.siteTier{display:grid;gap:8px}.siteTier[hidden],#pendingZoneWrap[hidden]{display:none}.extraFields{margin-top:12px;padding-top:12px;border-top:1px solid #ffffff1b;display:grid;gap:10px}.price{padding:10px;border-radius:13px;background:#ffffff09;color:#ffe9a8;font-weight:1000}.proof{border-color:#f6c45366;background:#f6c4530d}.consent{display:flex;gap:9px;margin-top:13px;padding:12px;border:1px solid var(--l);border-radius:15px}.consent input{width:22px;min-height:22px}.consent span{font-size:12px;color:var(--s);font-weight:800;line-height:1.45}.submit{width:100%;min-height:56px;margin-top:13px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--g),var(--m));color:#06140f;font-weight:1000;font-size:15px}.ok{border-color:#22c55e77;background:#22c55e12}.bad{border-color:#ef444477;background:#ef444412}.back{text-align:center;margin-top:16px}.back a{color:#ffe9a8;font-weight:900;text-decoration:none}@media(max-width:640px){.grid,.checks{grid-template-columns:1fr}.full{grid-column:auto}.choices{display:grid}.choice{width:100%}}
 </style>
+<style>
+#ficheWorld:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:14px}
+#ficheWorld a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:7px;text-align:center;overflow-wrap:anywhere;border:1px solid #f6c45388;border-radius:12px;color:#fff1bd;background:#063124;font:800 13px system-ui;text-decoration:none}
+@media(max-width:680px){
+ #ficheWorld:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .w:has(#ficheWorld:not([hidden])) #langs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ .w:has(#ficheWorld:not([hidden])) #langs button{padding:5px 2px;min-height:44px}
+}
+</style>
 </head>
 <body>
 <main class="w">
 <div class="langs" id="langs"></div>
+<nav id="ficheWorld" aria-label="DIGIYLYFE" hidden><a></a><a></a><a></a><a></a></nav>
 <section class="hero">
   <b id="ey">APRÈS LE RÈGLEMENT</b>
   <h1 id="title">Préparer ma carte DIGIYLYFE</h1>
@@ -134,6 +144,60 @@ function servicePriceKey(){return extra==='fiche'?'fiche':extra==='site'&&siteTi
 function servicePrice(){let c=country(),k=servicePriceKey();return k?c?.pricing?.services?.[k]||null:null}
 function formatPrice(p,c){return p?.label||`${p?.amount??''} ${c?.currency?.label||c?.currency?.code||''}`.trim()}
 
+const ficheWorld = location.pathname.endsWith('/preparer-ma-carte.html') &&
+  (Q.get('product')||'').toLowerCase()!=='carnet-pro';
+const worldLabels={
+fr:['Accueil','DIGIY OPEN','Menu universel','Tarifs adhérents'],
+en:['Home','DIGIY OPEN','Universal menu','Membership prices'],
+es:['Inicio','DIGIY OPEN','Menú universal','Tarifas de socios'],
+pt:['Início','DIGIY OPEN','Menu universal','Preços de adesão'],
+it:['Home','DIGIY OPEN','Menu universale','Tariffe soci'],
+de:['Startseite','DIGIY OPEN','Universalmenü','Mitgliedspreise'],
+nl:['Home','DIGIY OPEN','Universeel menu','Lidmaatschapsprijzen'],
+wo:['Dalal ak jamm','DIGIY OPEN','Menu DIGIY','Njëg yi'],
+zh:['首页','DIGIY OPEN','通用菜单','会员价格'],
+ar:['الرئيسية','DIGIY OPEN','القائمة الشاملة','أسعار العضوية']
+};
+function syncWorld(){
+  if(!ficheWorld)return;
+  const nav=$('#ficheWorld');
+  nav.hidden=false;
+  const current=new URL(location.href);
+  current.searchParams.set('lang',lang);
+  const c=country(), t=territory();
+  if(c)current.searchParams.set('country',c.id.toLowerCase());
+  if(t?.slug)current.searchParams.set('territory',t.slug);
+  if(current.href!==location.href)history.replaceState(history.state,'',current);
+  const targets=['/','/open.html','/menu-universel-v1.html','/tarifs-adherents-1.html'];
+  nav.querySelectorAll('a').forEach((a,i)=>{
+    const u=new URL(targets[i],location.origin);
+    for(const key of ['lang','country','territory']){
+      if(current.searchParams.has(key))u.searchParams.set(key,current.searchParams.get(key));
+    }
+    a.textContent=(worldLabels[lang]||worldLabels.fr)[i];
+    a.href=u.href;
+  });
+  $('#back').href=nav.firstElementChild.href;
+  $$('#langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+}
+async function prepareTerritory(){
+  const slug=(Q.get('territory')||'').toLowerCase();
+  if(!ficheWorld || !slug)return;
+  const fr=countries().find(c=>c.id==='FR');
+  if(slug==='paris' && fr && !fr.territories.some(t=>t.slug===slug)){
+    // Ne compléter que la géographie. Les tarifs du dossier France restent prioritaires.
+    try{
+      const response=await fetch('/assets/digiy-adhesion-runtime-v1.json',{cache:'no-store'});
+      if(response.ok){
+        const source=(await response.json()).countries.find(c=>c.id==='FR' && c.status==='active');
+        const paris=source?.territories.find(t=>t.id==='FR-PARIS' && t.slug===slug && t.status==='active');
+        if(paris)fr.territories.push(paris);
+      }
+    }catch(e){ /* Garder les choix du catalogue France. */ }
+  }
+  const match=countries().find(c=>c.territories?.some(t=>t.status==='active' && t.slug===slug));
+  if(match && !Q.get('country'))Q.set('country',match.id);
+}
 function renderLangs(){
   const c=country(),allowed=['fr','wo','zh','en','es','pt','it','de','nl','ar'];
   const labels={fr:'FR',wo:'WO',zh:'中文',en:'EN',es:'ES',pt:'PT',it:'IT',de:'DE',nl:'NL',ar:'AR'};
@@ -217,7 +281,13 @@ function setLang(l){
   Object.entries(map).forEach(([id,k])=>{let el=$('#'+id);if(el)el.textContent=txt(k)});
   if(!$('#status').classList.contains('ok')&&!$('#status').classList.contains('bad'))$('#status').textContent=runtime?txt('wait'):'…';
   try{localStorage.setItem('digiy_lang',lang)}catch(e){}
+  const previous=territory()?.id;
+  const selected=new Set($$('[data-service-zone]:checked').map(el=>el.value));
   renderLangs();renderCountries();renderTerritories();setExtra(extra);
+  if(previous && previous===territory()?.id){
+    $$('[data-service-zone]').forEach(el=>{if(selected.has(el.value))el.checked=true});
+  }
+  syncWorld();
 }
 
 function normalizePhone(v,c){
@@ -251,7 +321,25 @@ async function loadRuntime(){
   try{
     const r=await fetch(RUNTIME_URL,{cache:'no-store'});if(!r.ok)throw new Error('runtime '+r.status);
     runtime=await r.json();if(!countries().length)throw new Error('runtime vide');
-    renderCountries();setLang(lang);
+    await prepareTerritory();
+    renderCountries();
+    if(ficheWorld){
+      const slug=(Q.get('territory')||'').toLowerCase();
+      const target=country()?.territories?.find(t=>t.status==='active' && t.slug===slug);
+      if(target){renderTerritories();$('#territory').value=target.id;renderZones()}
+    }
+    setLang(lang);
+    if(ficheWorld){
+      for(const id of ['country','territory']){
+        document.getElementById(id).addEventListener('change',()=>{
+          const u=new URL(location.href);
+          u.searchParams.delete('territory');
+          if(!$('#country').value)u.searchParams.delete('country');
+          history.replaceState(history.state,'',u);
+          queueMicrotask(syncWorld);
+        });
+      }
+    }
     $('#country').addEventListener('change',()=>{const u=new URL(location.href);if($('#country').value)u.searchParams.set('country',$('#country').value.toLowerCase());history.replaceState(null,'',u);renderTerritories();renderLangs();refreshMeta()});
     $('#territory').addEventListener('change',renderZones);
     $('#baseZone').addEventListener('change',()=>{togglePending();renderCoverage();refreshMeta()});
