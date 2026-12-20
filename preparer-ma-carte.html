@@ -27,7 +27,7 @@ const salyPilot=(q.get('pilot')||'').toLowerCase()==='saly'&&(q.get('plan')||'')
 const territory=(q.get('territory')||'').toLowerCase();
 const dakar=territory==='dakar',bordeaux=territory==='bordeaux',dordogne=territory==='vallee-dordogne',sarlat=territory==='sarlat',petiteCote=territory==='petite-cote';
 const france=(q.get('country')||'').toLowerCase()==='fr'||bordeaux||dordogne||sarlat;
-fetch('/preparer-ma-carte-core-20260824.html?v=20260824-carnet-v1',{cache:'no-store'})
+fetch('/preparer-ma-carte-core-20260824.html?v=world10-fiche-1',{cache:'no-store'})
 .then(r=>{if(!r.ok)throw new Error('load '+r.status);return r.text()})
 .then(h=>{
 const forceUs=usPilot?'<style data-us-pilot>.extra{display:none!important}</style>':'';
