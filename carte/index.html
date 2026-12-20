@@ -63,7 +63,6 @@ body > [data-digiy-contact-global]{box-sizing:border-box;overflow-wrap:anywhere;
     frame.title=frame.contentDocument.querySelector('[data-i18n="eyebrow"]').textContent;
     document.title='DIGIYLYFE — '+frame.title;
     back.textContent=(lang==='ar'?'→ ':'← ')+labels[0]+' DIGIYLYFE';
-    back.href=frame.contentDocument.querySelector('#digiyCardWorldNav a').href;
     document.querySelector('.phoneHelp span').textContent='📞 '+labels[1];
     copyBtn.textContent=copyBtn.classList.contains('done')?'✅ '+labels[3]:'📋 '+labels[2];
     if(query.get('lang')!==lang){
