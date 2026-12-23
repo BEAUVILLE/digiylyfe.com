@@ -31,7 +31,7 @@
 
   function normalizeElements(entry){
     const rows=Array.isArray(entry?.elements_metier)?entry.elements_metier:[];
-    return rows.slice(0,4).map(x=>clean(typeof x==="string"?x:x?.libelle));
+    return rows.slice(0,4).map(x=>clean(typeof x==="string"?x:x?.libelle)).filter(Boolean);
   }
 
   function configFor(data){
@@ -72,7 +72,7 @@
       if(!row)throw new Error("contenu_i18n."+lang+" manquant.");
       if(!clean(row.metier_label))throw new Error("contenu_i18n."+lang+".metier_label requis.");
       const items=normalizeElements(row);
-      if(items.length!==4||items.some(x=>!x))throw new Error("contenu_i18n."+lang+".elements_metier doit contenir 4 libelles.");
+      if(items.length<3||items.length>4)throw new Error("contenu_i18n."+lang+".elements_metier doit contenir 3 prestations minimum et 4 maximum.");
       if(lang==="ar"&&row._dir!=="rtl")throw new Error("contenu_i18n.ar._dir doit etre rtl.");
     });
 
