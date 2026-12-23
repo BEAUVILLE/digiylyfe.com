@@ -79,7 +79,7 @@
     });
 
     return {
-      published:data.validation.carte==="publie",
+      published:data.validation.carte==="publie"&&LANGS.every(lang=>data.contenu_i18n[lang]?._a_valider===false)&&data.photos?.principale?.temporaire!==true,
       name:clean(identite.nom_affiche),
       phone:clean(presence.telephone),
       whatsapp:clean(presence.whatsapp),
