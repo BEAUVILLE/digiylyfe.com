@@ -8,7 +8,7 @@ Statut : recette technique PASS PARTIEL — aucune publication.
 - Aucun déploiement Supabase.
 - Fonction active `digiy-adhesion-card-bridge` laissée en version 11, empreinte inchangée : `49bc2c258062bbf0c6d0a1cf98f8b48a80b2c73f5f6be03aa05f48b9a843df94`.
 - Aucun dossier réel lu ou modifié par cette épreuve ; uniquement des données fictives en mémoire.
-- Les quatre fichiers Master canoniques sont présents dans la branche et leurs blocs CARD passent l'analyse syntaxique.
+- Les quatre fichiers Master canoniques sont présents dans la branche ; les blocs CARD et les huit scripts inline (deux par Master) passent l'analyse syntaxique.
 
 ## Résultats PASS
 1. Contrat unifié : 3 prestations acceptées, 4 acceptées, 2 refusées ; quatrième valeur vide ignorée.
