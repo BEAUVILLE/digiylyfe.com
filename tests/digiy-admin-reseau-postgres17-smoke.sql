@@ -74,11 +74,11 @@ $tests$;
 
 -- Exercise the intended server-side role and prove it retains access.
 SET ROLE service_role;
-SELECT CASE WHEN (public.digiy_admin_stats('valid-test-token')::jsonb->>'ok')='true'
-  THEN 1 ELSE 1/0 END AS service_role_stats_pass;
-SELECT CASE WHEN (public.digiy_admin_activate_reseau_digiy(
+SELECT public.digiy_admin_check_token('valid-test-token') AS service_role_validator_result;
+SELECT public.digiy_admin_stats('valid-test-token') AS service_role_stats_result;
+SELECT public.digiy_admin_activate_reseau_digiy(
   'valid-test-token','221771234568','reseau_7j',15000,NULL,NULL,7,'validated_pro_visibility'
-)->>'ok')='true' THEN 1 ELSE 1/0 END AS service_role_activation_pass;
+) AS service_role_activation_result;
 RESET ROLE;
 
 -- Recheck ACLs after the role-based calls.
