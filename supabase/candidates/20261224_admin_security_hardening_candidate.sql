@@ -28,8 +28,8 @@ SECURITY DEFINER
 SET search_path = ''
 AS $function$
 DECLARE
-  v_plan text := pg_catalog.lower(pg_catalog.replace(pg_catalog.coalesce(p_plan,''), '-', '_'));
-  v_phone text := pg_catalog.regexp_replace(pg_catalog.coalesce(p_phone,''), '\\D', '', 'g');
+  v_plan text := pg_catalog.lower(pg_catalog.replace(coalesce(p_plan,''), '-', '_'));
+  v_phone text := pg_catalog.regexp_replace(coalesce(p_phone,''), '\\D', '', 'g');
   v_expected_amount integer;
   v_days integer;
   v_scope text;
@@ -37,9 +37,9 @@ DECLARE
   v_starts_at timestamptz := pg_catalog.now();
   v_expires_at timestamptz;
 BEGIN
-  IF pg_catalog.coalesce(pg_catalog.btrim(p_token),'') = '' OR NOT (
-    pg_catalog.coalesce(public.digiy_admin_check_token(p_token),false)
-    OR pg_catalog.coalesce(public.digiy_is_admin_token(p_token),false)
+  IF coalesce(pg_catalog.btrim(p_token),'') = '' OR NOT (
+    coalesce(public.digiy_admin_check_token(p_token),false)
+    OR coalesce(public.digiy_is_admin_token(p_token),false)
   ) THEN
     RETURN pg_catalog.jsonb_build_object('ok',false,'error','not_authorized');
   END IF;
@@ -63,7 +63,7 @@ BEGIN
     );
   END IF;
 
-  IF pg_catalog.coalesce(p_amount_xof,0) <> v_expected_amount THEN
+  IF coalesce(p_amount_xof,0) <> v_expected_amount THEN
     RETURN pg_catalog.jsonb_build_object(
       'ok',false,'error','amount_mismatch','plan',v_plan,
       'expected_amount_xof',v_expected_amount,'received_amount_xof',p_amount_xof
@@ -77,7 +77,7 @@ BEGIN
     );
   END IF;
 
-  v_scope := pg_catalog.coalesce(pg_catalog.nullif(p_activation_scope,''),v_scope);
+  v_scope := coalesce(nullif(p_activation_scope,''),v_scope);
   v_expires_at := v_starts_at + pg_catalog.make_interval(days => v_days);
 
   INSERT INTO public.digiy_reseau_activations (
@@ -111,7 +111,7 @@ DECLARE
   v_active integer := 0;
   v_revenue numeric := 0;
 BEGIN
-  IF NOT pg_catalog.coalesce(public.digiy_admin_check_token(p_token),false) THEN
+  IF NOT coalesce(public.digiy_admin_check_token(p_token),false) THEN
     RETURN pg_catalog.json_build_object('ok',false,'reason','NOT_ADMIN');
   END IF;
 
@@ -121,7 +121,7 @@ BEGIN
    WHERE status = 'pending_payment';
 
   SELECT pg_catalog.count(*)::integer,
-         pg_catalog.coalesce(pg_catalog.sum(price_monthly),0)
+         coalesce(pg_catalog.sum(price_monthly),0)
     INTO v_active,v_revenue
     FROM public.digiy_subscriptions
    WHERE status = 'active'
