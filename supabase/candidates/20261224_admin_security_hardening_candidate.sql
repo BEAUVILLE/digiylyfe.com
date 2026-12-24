@@ -29,7 +29,7 @@ SET search_path = ''
 AS $function$
 DECLARE
   v_plan text := pg_catalog.lower(pg_catalog.replace(coalesce(p_plan,''), '-', '_'));
-  v_phone text := pg_catalog.regexp_replace(coalesce(p_phone,''), '\\D', '', 'g');
+  v_phone text := pg_catalog.regexp_replace(coalesce(p_phone,''), '[^0-9]', '', 'g');
   v_expected_amount integer;
   v_days integer;
   v_scope text;
