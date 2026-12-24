@@ -1,0 +1,56 @@
+name: DIGIY ADMIN RÉSEAU SQL candidate (PostgreSQL 17)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "supabase/candidates/20261224_admin_security_hardening_candidate.sql"
+      - "tests/fixtures/digiy-admin-reseau-postgres17.sql"
+      - "tests/digiy-admin-reseau-postgres17-smoke.sql"
+      - ".github/workflows/digiy-admin-reseau-postgres17.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  postgres17-candidate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: digiy_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d digiy_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Prepare synthetic schema
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql "host=127.0.0.1 port=5432 dbname=digiy_test user=postgres" \
+            -v ON_ERROR_STOP=1 -f tests/fixtures/digiy-admin-reseau-postgres17.sql
+      - name: Apply candidate in disposable PostgreSQL only
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql "host=127.0.0.1 port=5432 dbname=digiy_test user=postgres" \
+            -v ON_ERROR_STOP=1 -f supabase/candidates/20261224_admin_security_hardening_candidate.sql
+      - name: Run functional and ACL smoke tests
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql "host=127.0.0.1 port=5432 dbname=digiy_test user=postgres" \
+            -v ON_ERROR_STOP=1 -f tests/digiy-admin-reseau-postgres17-smoke.sql
