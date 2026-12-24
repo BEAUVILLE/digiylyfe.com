@@ -1,17 +1,20 @@
 -- ============================================================
 -- DIGIY HOLDING INFINITY
--- LOT VPS 54 — CANDIDAT DE DURCISSEMENT ADMIN
+-- LOT VPS 54 — CANDIDAT DURCISSEMENT ADMIN / RÉSEAU
 -- Branche : candidate/admin-v5-no-cost
 -- CANDIDAT UNIQUEMENT — NE PAS APPLIQUER EN PRODUCTION SANS GO
 --
--- Préparé à partir des définitions réellement lues sur digiy-core.
--- Aucun projet/branch Supabase payant créé.
+-- Basé sur les définitions SQL réellement lues sur digiy-core.
+-- Le backend admin-digiy expose une passerelle RPC authentifiée
+-- et appelle Supabase avec la clé service côté serveur.
+-- Précondition de déploiement : vérifier que cette version backend
+-- est bien celle en service avant de retirer les accès directs API.
 -- ============================================================
 
 BEGIN;
 
--- 1) Activation RÉSEAU : search_path vide et appels qualifiés.
--- La validation du jeton historique + V2 est conservée à l'identique.
+-- 1) Activation RÉSEAU : search_path vide, objets qualifiés.
+-- Les validateurs de jeton restent ceux du modèle réel (V2 + legacy).
 CREATE OR REPLACE FUNCTION public.digiy_admin_activate_reseau_digiy(
   p_token text,
   p_phone text,
@@ -49,13 +52,21 @@ BEGIN
   END IF;
 
   IF v_plan = 'reseau_7j' THEN
-    v_expected_amount := 15000; v_days := 7; v_scope := 'validated_pro_visibility';
+    v_expected_amount := 15000;
+    v_days := 7;
+    v_scope := 'validated_pro_visibility';
   ELSIF v_plan = 'reseau_15j' THEN
-    v_expected_amount := 25000; v_days := 15; v_scope := 'validated_pro_visibility';
+    v_expected_amount := 25000;
+    v_days := 15;
+    v_scope := 'validated_pro_visibility';
   ELSIF v_plan = 'reseau_30j' THEN
-    v_expected_amount := 45000; v_days := 30; v_scope := 'validated_pro_visibility';
+    v_expected_amount := 45000;
+    v_days := 30;
+    v_scope := 'validated_pro_visibility';
   ELSIF v_plan = 'reseau_first' THEN
-    v_expected_amount := 150000; v_days := 30; v_scope := 'first';
+    v_expected_amount := 150000;
+    v_days := 30;
+    v_scope := 'first';
   ELSE
     RETURN pg_catalog.jsonb_build_object(
       'ok',false,'error','invalid_reseau_plan','plan',p_plan,
@@ -77,7 +88,16 @@ BEGIN
     );
   END IF;
 
-  v_scope := coalesce(nullif(p_activation_scope,''),v_scope);
+  IF p_activation_scope IS NOT NULL
+     AND p_activation_scope <> ''
+     AND p_activation_scope <> v_scope THEN
+    RETURN pg_catalog.jsonb_build_object(
+      'ok',false,'error','activation_scope_mismatch',
+      'expected_activation_scope',v_scope,
+      'received_activation_scope',p_activation_scope
+    );
+  END IF;
+
   v_expires_at := v_starts_at + pg_catalog.make_interval(days => v_days);
 
   INSERT INTO public.digiy_reseau_activations (
@@ -99,7 +119,7 @@ BEGIN
 END;
 $function$;
 
--- 2) Stats : search_path vide, références entièrement qualifiées.
+-- 2) Stats : search_path vide, tables/fonctions qualifiées.
 CREATE OR REPLACE FUNCTION public.digiy_admin_stats(p_token text)
 RETURNS json
 LANGUAGE plpgsql
@@ -134,36 +154,240 @@ BEGIN
 END;
 $function$;
 
--- 3) Retirer les droits PUBLIC implicites des RPC sensibles.
--- Les droits explicites existants de anon/authenticated/service_role
--- sont conservés pour éviter une rupture applicative non encore auditée.
-REVOKE EXECUTE ON FUNCTION public.digiy_admin_activate_reseau_digiy(text,text,text,integer,text,text,integer,text) FROM PUBLIC;
-REVOKE EXECUTE ON FUNCTION public.digiy_admin_stats(text) FROM PUBLIC;
+-- 3) Trigger de synchronisation : search_path vide et objets qualifiés.
+-- La logique métier existante est conservée ; seul le contexte d'exécution
+-- est durci. Le trigger déjà posé reste en place.
+CREATE OR REPLACE FUNCTION public.digiy_sync_reseau_activation_to_abo_fiche()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $function$
+DECLARE
+  v_default_days integer;
+  v_visibility_days integer;
+  v_title text;
+  v_public_summary text;
+  v_internal_summary text;
+  v_included_items jsonb;
+  v_admin_actions jsonb;
+  v_module_rights jsonb;
+  v_admin_status text;
+BEGIN
+  IF coalesce(NEW.module, '') <> 'RESEAU_DIGIY' THEN
+    RETURN NEW;
+  END IF;
 
--- 4) Le trigger est appelé par PostgreSQL via son déclencheur.
--- Aucun appel RPC direct par les rôles applicatifs n'est nécessaire.
-REVOKE ALL ON FUNCTION public.digiy_sync_reseau_activation_to_abo_fiche() FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.digiy_sync_reseau_activation_to_abo_fiche() FROM anon, authenticated, service_role;
+  v_default_days :=
+    CASE NEW.plan
+      WHEN 'reseau_7j' THEN 7
+      WHEN 'reseau_15j' THEN 15
+      WHEN 'reseau_30j' THEN 30
+      WHEN 'reseau_first' THEN 30
+      ELSE 30
+    END;
 
--- 5) Assertions : faire échouer la transaction si le durcissement
--- des search_path ou le déclencheur ne correspond pas à l'attendu.
+  v_visibility_days := greatest(coalesce(NEW.duration_days, v_default_days), v_default_days);
+
+  v_title :=
+    CASE NEW.plan
+      WHEN 'reseau_7j' THEN 'RÉSEAU DIGIY · Publication 7 jours'
+      WHEN 'reseau_15j' THEN 'RÉSEAU DIGIY · Publication 15 jours'
+      WHEN 'reseau_30j' THEN 'RÉSEAU DIGIY · Publication 30 jours'
+      WHEN 'reseau_first' THEN 'RÉSEAU DIGIY · Mise en classe FIRST'
+      ELSE 'RÉSEAU DIGIY · Publication qualifiée'
+    END;
+
+  v_public_summary :=
+    CASE NEW.plan
+      WHEN 'reseau_first' THEN
+        CASE
+          WHEN v_visibility_days > 30 THEN 'Publication qualifiée RÉSEAU DIGIY active en fenêtre chantier prolongée.'
+          ELSE 'Publication qualifiée RÉSEAU DIGIY active pendant 1 mois après validation ADMIN.'
+        END
+      ELSE 'Publication qualifiée RÉSEAU DIGIY active après validation ADMIN.'
+    END;
+
+  v_internal_summary :=
+    CASE NEW.plan
+      WHEN 'reseau_first' THEN
+        CASE
+          WHEN v_visibility_days > 30 THEN
+            'Dossier interne FIRST · fenêtre chantier prolongée : qualification, cadrage, fiche interne, QR/lien, messages prêts, visibilité contrôlée.'
+          ELSE
+            'Dossier interne FIRST : qualification, cadrage, fiche interne, QR/lien, messages prêts, visibilité contrôlée pendant 1 mois.'
+        END
+      ELSE
+        'Dossier interne RÉSEAU : annonce qualifiée, durée contrôlée, preuve PAY conservée, activation ADMIN.'
+    END;
+
+  v_included_items :=
+    CASE NEW.plan
+      WHEN 'reseau_first' THEN pg_catalog.jsonb_build_array(
+        'Qualification du pro ou de l’offre',
+        'Cadrage de la présentation',
+        'Fiche interne abonnement',
+        'QR ou lien préparé',
+        'Messages prêts à partager',
+        'Visibilité contrôlée',
+        'Trace PAY conservée',
+        'Activation ADMIN sécurisée'
+      )
+      ELSE pg_catalog.jsonb_build_array(
+        'Publication qualifiée',
+        'Durée de visibilité contrôlée',
+        'Trace PAY conservée',
+        'Activation ADMIN sécurisée',
+        'Affichage dans le journal actif'
+      )
+    END;
+
+  v_admin_actions := pg_catalog.jsonb_build_array(
+    'Vérifier la preuve de paiement',
+    'Valider le téléphone',
+    'Contrôler la formule',
+    'Activer dans Supabase',
+    'Suivre expiration et renouvellement'
+  );
+
+  v_module_rights :=
+    CASE NEW.plan
+      WHEN 'reseau_first' THEN pg_catalog.jsonb_build_array(
+        'reseau_journal_active',
+        'reseau_visibility_' || v_visibility_days::text || '_days',
+        'reseau_first_badge',
+        'reseau_share_ready',
+        'reseau_internal_fiche'
+      )
+      WHEN 'reseau_7j' THEN pg_catalog.jsonb_build_array(
+        'reseau_journal_active',
+        'reseau_visibility_' || v_visibility_days::text || '_days',
+        'reseau_share_ready'
+      )
+      WHEN 'reseau_15j' THEN pg_catalog.jsonb_build_array(
+        'reseau_journal_active',
+        'reseau_visibility_' || v_visibility_days::text || '_days',
+        'reseau_share_ready'
+      )
+      WHEN 'reseau_30j' THEN pg_catalog.jsonb_build_array(
+        'reseau_journal_active',
+        'reseau_visibility_' || v_visibility_days::text || '_days',
+        'reseau_share_ready'
+      )
+      ELSE pg_catalog.jsonb_build_array('reseau_journal_active')
+    END;
+
+  v_admin_status :=
+    CASE NEW.status
+      WHEN 'active' THEN 'active_par_admin'
+      WHEN 'cancelled' THEN 'annule_par_admin'
+      WHEN 'expired' THEN 'expire'
+      ELSE 'suivi_admin'
+    END;
+
+  INSERT INTO public.digiy_abonnement_fiches (
+    source_table,source_id,phone,module,plan,amount_xof,currency,payment_ref,
+    status,starts_at,expires_at,fiche_title,fiche_type,internal_summary,
+    public_summary,visibility_days,included_items,admin_actions,module_rights,
+    pay_status,admin_status,admin_note,updated_by
+  ) VALUES (
+    'digiy_reseau_activations',NEW.id,NEW.phone,NEW.module,NEW.plan,
+    NEW.amount_xof,'XOF',NEW.payment_ref,NEW.status,NEW.starts_at,NEW.expires_at,
+    v_title,'abonnement_interne',v_internal_summary,v_public_summary,
+    v_visibility_days,v_included_items,v_admin_actions,v_module_rights,
+    'preuve_recue',
+    CASE NEW.status
+      WHEN 'active' THEN 'active_par_admin'
+      WHEN 'cancelled' THEN 'annule_par_admin'
+      WHEN 'expired' THEN 'expire'
+      ELSE 'suivi_admin'
+    END,
+    NEW.note,'trigger_reseau_activation_v90'
+  )
+  ON CONFLICT (source_table,source_id)
+  DO UPDATE SET
+    phone = EXCLUDED.phone,
+    module = EXCLUDED.module,
+    plan = EXCLUDED.plan,
+    amount_xof = EXCLUDED.amount_xof,
+    payment_ref = EXCLUDED.payment_ref,
+    status = EXCLUDED.status,
+    starts_at = EXCLUDED.starts_at,
+    expires_at = EXCLUDED.expires_at,
+    fiche_title = EXCLUDED.fiche_title,
+    fiche_type = EXCLUDED.fiche_type,
+    internal_summary = EXCLUDED.internal_summary,
+    public_summary = EXCLUDED.public_summary,
+    visibility_days = EXCLUDED.visibility_days,
+    included_items = EXCLUDED.included_items,
+    admin_actions = EXCLUDED.admin_actions,
+    module_rights = EXCLUDED.module_rights,
+    pay_status = EXCLUDED.pay_status,
+    admin_status = EXCLUDED.admin_status,
+    admin_note = EXCLUDED.admin_note,
+    updated_by = EXCLUDED.updated_by,
+    updated_at = pg_catalog.now();
+
+  RETURN NEW;
+END;
+$function$;
+
+-- 4) API : seules les RPC appelées par le backend authentifié restent
+-- exécutables par service_role. Les clients anon/authenticated n'appellent
+-- pas directement ces SECURITY DEFINER functions.
+REVOKE EXECUTE ON FUNCTION public.digiy_admin_activate_reseau_digiy(text,text,text,integer,text,text,integer,text)
+  FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.digiy_admin_activate_reseau_digiy(text,text,text,integer,text,text,integer,text)
+  TO service_role;
+
+REVOKE EXECUTE ON FUNCTION public.digiy_admin_stats(text)
+  FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.digiy_admin_stats(text)
+  TO service_role;
+
+-- 5) La fonction trigger n'est pas une RPC applicative.
+-- PostgreSQL l'appelle via le trigger existant ; aucune exécution directe.
+REVOKE ALL ON FUNCTION public.digiy_sync_reseau_activation_to_abo_fiche()
+  FROM PUBLIC, anon, authenticated, service_role;
+
+-- 6) Assertions transactionnelles : droits, search_path et trigger.
 DO $check$
 DECLARE
   v_path text[];
   v_trigger_count integer;
+  v_signature regprocedure;
 BEGIN
-  SELECT p.proconfig INTO v_path
-    FROM pg_catalog.pg_proc p
-   WHERE p.oid = 'public.digiy_admin_activate_reseau_digiy(text,text,text,integer,text,text,integer,text)'::pg_catalog.regprocedure;
+  v_signature := 'public.digiy_admin_activate_reseau_digiy(text,text,text,integer,text,text,integer,text)'::regprocedure;
+  SELECT p.proconfig INTO v_path FROM pg_catalog.pg_proc p WHERE p.oid=v_signature;
   IF v_path IS NULL OR NOT ('search_path=""' = ANY(v_path)) THEN
     RAISE EXCEPTION 'DIGIY CHECK FAILED: activation search_path';
   END IF;
+  IF pg_catalog.has_function_privilege('anon',v_signature,'EXECUTE')
+     OR pg_catalog.has_function_privilege('authenticated',v_signature,'EXECUTE')
+     OR NOT pg_catalog.has_function_privilege('service_role',v_signature,'EXECUTE') THEN
+    RAISE EXCEPTION 'DIGIY CHECK FAILED: activation RPC ACL';
+  END IF;
 
-  SELECT p.proconfig INTO v_path
-    FROM pg_catalog.pg_proc p
-   WHERE p.oid = 'public.digiy_admin_stats(text)'::pg_catalog.regprocedure;
+  v_signature := 'public.digiy_admin_stats(text)'::regprocedure;
+  SELECT p.proconfig INTO v_path FROM pg_catalog.pg_proc p WHERE p.oid=v_signature;
   IF v_path IS NULL OR NOT ('search_path=""' = ANY(v_path)) THEN
     RAISE EXCEPTION 'DIGIY CHECK FAILED: stats search_path';
+  END IF;
+  IF pg_catalog.has_function_privilege('anon',v_signature,'EXECUTE')
+     OR pg_catalog.has_function_privilege('authenticated',v_signature,'EXECUTE')
+     OR NOT pg_catalog.has_function_privilege('service_role',v_signature,'EXECUTE') THEN
+    RAISE EXCEPTION 'DIGIY CHECK FAILED: stats RPC ACL';
+  END IF;
+
+  v_signature := 'public.digiy_sync_reseau_activation_to_abo_fiche()'::regprocedure;
+  SELECT p.proconfig INTO v_path FROM pg_catalog.pg_proc p WHERE p.oid=v_signature;
+  IF v_path IS NULL OR NOT ('search_path=""' = ANY(v_path)) THEN
+    RAISE EXCEPTION 'DIGIY CHECK FAILED: trigger search_path';
+  END IF;
+  IF pg_catalog.has_function_privilege('anon',v_signature,'EXECUTE')
+     OR pg_catalog.has_function_privilege('authenticated',v_signature,'EXECUTE')
+     OR pg_catalog.has_function_privilege('service_role',v_signature,'EXECUTE') THEN
+    RAISE EXCEPTION 'DIGIY CHECK FAILED: trigger function ACL';
   END IF;
 
   SELECT pg_catalog.count(*) INTO v_trigger_count
